@@ -82,6 +82,7 @@ import 'package:opennutritracker/core/utils/env.dart';
 import 'package:http/http.dart' as http;
 import 'package:opennutritracker/core/utils/ai_credential_storage.dart';
 import 'package:opennutritracker/features/add_meal/data/meal_items_api_factory.dart';
+import 'package:opennutritracker/features/add_meal/data/model_dish_description_interpreter.dart';
 import 'package:opennutritracker/features/add_meal/data/model_meal_dish_photo_interpreter.dart';
 import 'package:opennutritracker/features/add_meal/data/model_meal_photo_interpreter.dart';
 import 'package:opennutritracker/features/add_meal/data/model_meal_text_interpreter.dart';
@@ -129,6 +130,7 @@ import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_det
 import 'package:opennutritracker/features/onboarding/presentation/bloc/onboarding_bloc.dart';
 import 'package:opennutritracker/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:opennutritracker/features/profile/presentation/utils/profile_switch_coordinator.dart';
+import 'package:opennutritracker/features/recipes/domain/usecase/suggest_recipe_ingredients_usecase.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_builder_bloc.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_detail_bloc.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipes_bloc.dart';
@@ -489,6 +491,17 @@ Future<void> initLocator() async {
       await catalogue.load();
       return catalogue.search(query, languageCode: languageCode ?? 'en');
     }),
+  );
+  // The recipe builder's "Suggest ingredients": the description read by the
+  // model, matched to foods the same way as the add screen's camera.
+  locator.registerFactory<SuggestRecipeIngredientsUseCase>(
+    () => SuggestRecipeIngredientsUseCase(
+      locator<AiCredentialStorage>().readSelection,
+      (selection) => ModelDishDescriptionInterpreter(
+        mealItemsApiFor(locator(), selection),
+      ),
+      locator(),
+    ),
   );
   locator.registerLazySingleton<SearchProductByBarcodeUseCase>(
     () => SearchProductByBarcodeUseCase(

@@ -14,6 +14,7 @@ import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/core/utils/user_image_storage.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/recipes/domain/usecase/suggest_recipe_ingredients_usecase.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_builder_bloc.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/food_search_tab_view.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/ingredient_list_item.dart';
@@ -22,7 +23,8 @@ import 'package:opennutritracker/features/recipes/presentation/widgets/recipe_nu
 import 'package:opennutritracker/features/scanner/scanner_screen.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
-/// An ingredient to start a new recipe with, from a photo read as a dish.
+/// An ingredient to start a new recipe with, from a photo read as a dish or
+/// from the description the user typed.
 class RecipePrefillIngredient {
   final MealEntity meal;
 
@@ -79,10 +81,20 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
   final _estimated = Set<RecipeIngredientEntity>.identity();
 
   /// How many prefilled ingredients are still to arrive from the bloc
-  /// before they can be marked as estimated.
+  /// before they can be marked as estimated, and where in the list they
+  /// start.
   int _pendingEstimated = 0;
+  int _pendingEstimatedStart = 0;
 
   List<String> _unmatched = const [];
+
+  /// Where the estimated amounts came from, for the hint above the list.
+  bool _estimatedFromDescription = false;
+
+  /// Null in tests that register no AI, where the button is never offered.
+  SuggestRecipeIngredientsUseCase? _suggestUseCase;
+  bool _suggestAvailable = false;
+  bool _suggesting = false;
 
   @override
   void initState() {
@@ -93,6 +105,12 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
     _servingsController = TextEditingController();
     _totalWeightController = TextEditingController();
     _tagsController = TextEditingController();
+    if (locator.isRegistered<SuggestRecipeIngredientsUseCase>()) {
+      _suggestUseCase = locator<SuggestRecipeIngredientsUseCase>();
+      _suggestUseCase!.isAvailable().then((available) {
+        if (mounted && available) setState(() => _suggestAvailable = true);
+      });
+    }
   }
 
   @override
@@ -122,7 +140,17 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
       _nameController.text = name;
       _bloc.add(UpdateNameEvent(name));
     }
-    for (final prefill in args.prefillIngredients) {
+    _addEstimated(args.prefillIngredients, alreadyInList: 0);
+    _unmatched = args.prefillUnmatched;
+  }
+
+  /// Adds [ingredients] after the [alreadyInList] ones the builder holds,
+  /// each marked as estimated once the bloc has it.
+  void _addEstimated(
+    List<RecipePrefillIngredient> ingredients, {
+    required int alreadyInList,
+  }) {
+    for (final prefill in ingredients) {
       _bloc.add(
         AddIngredientEvent(
           meal: prefill.meal,
@@ -133,8 +161,8 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
         ),
       );
     }
-    _pendingEstimated = args.prefillIngredients.length;
-    _unmatched = args.prefillUnmatched;
+    _pendingEstimatedStart = alreadyInList;
+    _pendingEstimated = ingredients.length;
   }
 
   @override
@@ -167,9 +195,14 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
           return;
         }
         if (_pendingEstimated > 0 &&
-            state.ingredients.length >= _pendingEstimated) {
+            state.ingredients.length >=
+                _pendingEstimatedStart + _pendingEstimated) {
           setState(() {
-            _estimated.addAll(state.ingredients.take(_pendingEstimated));
+            _estimated.addAll(
+              state.ingredients
+                  .skip(_pendingEstimatedStart)
+                  .take(_pendingEstimated),
+            );
             _pendingEstimated = 0;
           });
         }
@@ -266,14 +299,47 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
               const SizedBox(height: Dimens.spacing12),
               TextField(
                 controller: _descriptionController,
-                maxLines: 2,
+                minLines: _suggestAvailable ? 3 : 1,
+                maxLines: _suggestAvailable ? 8 : 2,
                 decoration: InputDecoration(
                   labelText: S.of(context).recipeDescriptionLabel,
+                  helperText: _suggestAvailable
+                      ? S.of(context).recipeDescriptionSuggestHelper
+                      : null,
+                  helperMaxLines: 3,
                   border: fieldBorder,
                   enabledBorder: fieldBorder,
                 ),
                 onChanged: (v) => _bloc.add(UpdateDescriptionEvent(v)),
               ),
+              if (_suggestAvailable)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _descriptionController,
+                    builder: (context, value, _) => Semantics(
+                      identifier: 'recipe-builder-suggest-ingredients',
+                      child: TextButton.icon(
+                        onPressed:
+                            _suggesting || value.text.trim().isEmpty
+                            ? null
+                            : () => _onSuggestIngredients(context),
+                        icon: _suggesting
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.auto_awesome_outlined),
+                        label: Text(
+                          S.of(context).recipeSuggestIngredientsButton,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               const SizedBox(height: Dimens.spacing12),
               TextField(
                 controller: _servingsController,
@@ -326,7 +392,9 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
                     child: Text(
                       [
                         if (_estimated.isNotEmpty)
-                          S.of(context).recipePhotoEstimatedHint,
+                          _estimatedFromDescription
+                              ? S.of(context).recipeDescriptionEstimatedHint
+                              : S.of(context).recipePhotoEstimatedHint,
                         if (_unmatched.isNotEmpty)
                           S.of(context).recipePhotoUnmatchedHint(
                             _unmatched.join(', '),
@@ -523,6 +591,79 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
         unit: selection.unit,
       ),
     );
+  }
+
+  /// Reads the description with the model and appends what it found,
+  /// every amount marked as estimated. Foods already in the recipe are not
+  /// added twice, so asking again after editing the text only adds what is
+  /// new.
+  Future<void> _onSuggestIngredients(BuildContext context) async {
+    final useCase = _suggestUseCase;
+    if (useCase == null) return;
+    FocusScope.of(context).unfocus();
+    final s = S.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
+    setState(() => _suggesting = true);
+    final result = await useCase.suggest(
+      _descriptionController.text,
+      name: _nameController.text,
+      servings: _bloc.state.servingsCount,
+      localeCode: localeCode,
+    );
+    if (!mounted) return;
+    setState(() => _suggesting = false);
+
+    void tell(String message) =>
+        messenger.showSnackBar(SnackBar(content: Text(message)));
+
+    switch (result) {
+      case RecipeSuggestionUnavailable():
+        setState(() => _suggestAvailable = false);
+      case RecipeSuggestionFailed(:final failure):
+        tell(switch (failure) {
+          RecipeSuggestionFailure.auth => s.bulkAddModelKeyRejectedLabel,
+          RecipeSuggestionFailure.billing => s.bulkAddModelNoCreditLabel,
+          RecipeSuggestionFailure.unsupported =>
+            s.bulkAddModelUnsupportedLabel,
+          RecipeSuggestionFailure.insecureDestination =>
+            s.bulkAddModelInsecureServerLabel,
+          RecipeSuggestionFailure.timeout => s.bulkAddModelTimedOutLabel,
+          RecipeSuggestionFailure.transient => s.recipeSuggestFailedLabel,
+        });
+      case RecipeSuggestion(:final draft):
+        final inRecipe = {
+          for (final ingredient in _bloc.state.ingredients)
+            ingredient.snapshotMeal.code ?? ingredient.snapshotMeal.name,
+        };
+        final toAdd = [
+          for (final match in draft.matched)
+            if (inRecipe.add(match.meal!.code ?? match.meal!.name))
+              RecipePrefillIngredient(
+                meal: match.meal!,
+                // No believable estimate: a round starting value, marked as
+                // estimated like the rest.
+                grams: match.ingredient.grams ?? 100,
+              ),
+        ];
+        if (toAdd.isEmpty && draft.unmatched.isEmpty) {
+          tell(s.recipeSuggestNothingFoundLabel);
+          return;
+        }
+        final name = draft.name;
+        if (_nameController.text.trim().isEmpty && name != null) {
+          _nameController.text = name;
+          _bloc.add(UpdateNameEvent(name));
+        }
+        setState(() {
+          _estimatedFromDescription = true;
+          _unmatched = draft.unmatched;
+          _addEstimated(
+            toAdd,
+            alreadyInList: _bloc.state.ingredients.length,
+          );
+        });
+    }
   }
 
   Future<void> _onEditIngredient(BuildContext context, int index) async {

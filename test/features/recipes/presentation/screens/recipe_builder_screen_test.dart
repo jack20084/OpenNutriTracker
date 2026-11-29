@@ -6,15 +6,53 @@ import 'package:opennutritracker/core/domain/entity/recipe_entity.dart';
 import 'package:opennutritracker/core/domain/entity/recipe_ingredient_entity.dart';
 import 'package:opennutritracker/core/domain/usecase/compute_recipe_nutrition_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/save_recipe_usecase.dart';
+import 'package:opennutritracker/core/utils/ai_credential_storage.dart';
 import 'package:opennutritracker/core/utils/energy_unit_provider.dart';
+import 'package:opennutritracker/features/add_meal/domain/dish_description_interpreter.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_nutriments_entity.dart';
+import 'package:opennutritracker/features/add_meal/domain/usecase/resolve_parsed_meals_usecase.dart';
+import 'package:opennutritracker/features/add_meal/domain/usecase/resolve_photo_dish_usecase.dart';
+import 'package:opennutritracker/features/add_meal/util/meal_text_parser.dart';
+import 'package:opennutritracker/features/recipes/domain/usecase/suggest_recipe_ingredients_usecase.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_builder_bloc.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../helpers/test_l10n.dart';
+
+/// Answers every description with the same dish.
+class _CannedInterpreter implements DishDescriptionInterpreter {
+  final PhotoDish dish;
+  String? sawDescription;
+
+  _CannedInterpreter(this.dish);
+
+  @override
+  Future<PhotoDish> interpret(
+    String description, {
+    String? name,
+    int? servings,
+    String? localeCode,
+  }) async {
+    sawDescription = description;
+    return dish;
+  }
+}
+
+class _NoResolver extends Fake implements ResolveParsedMealsUseCase {
+  @override
+  Future<List<ResolvedMealItem>> resolve(List<ParsedMealItem> items) async => [
+    for (final item in items)
+      ResolvedMealItem(
+        parsed: item,
+        candidates: const [],
+        selectedIndex: 0,
+        confidence: 0,
+      ),
+  ];
+}
 
 class _FakeRecipeRepository implements RecipeRepository {
   @override
@@ -422,6 +460,135 @@ void main() {
 
       expect(estimatedChips(), findsOneWidget);
       expect(find.text('110 g · 154 kcal'), findsOneWidget);
+    });
+  });
+
+  group('ingredients suggested from the description', () {
+    MealEntity food(String name) => MealEntity(
+      code: name,
+      name: name,
+      url: null,
+      mealQuantity: null,
+      mealUnit: 'g',
+      servingQuantity: null,
+      servingUnit: null,
+      servingSize: null,
+      nutriments: MealNutrimentsEntity(
+        energyKcal100: 100,
+        carbohydrates100: 10,
+        fat100: 1,
+        proteins100: 3,
+        sugars100: null,
+        saturatedFat100: null,
+        fiber100: null,
+      ),
+      source: MealSourceEntity.fdc,
+    );
+
+    late _CannedInterpreter interpreter;
+
+    void register({required bool available}) {
+      interpreter = _CannedInterpreter(
+        const PhotoDish(
+          name: 'Pfannkuchen',
+          kind: PhotoDishKind.dish,
+          ingredients: [
+            PhotoDishIngredient(query: 'Weizenmehl', grams: 250),
+            PhotoDishIngredient(query: 'Milch', grams: 500),
+            PhotoDishIngredient(query: 'Zauberpulver', grams: 5),
+          ],
+        ),
+      );
+      final basics = {'Weizenmehl': food('Weizenmehl'), 'Milch': food('Milch')};
+      GetIt.instance.registerFactory<SuggestRecipeIngredientsUseCase>(
+        () => SuggestRecipeIngredientsUseCase(
+          () async => available
+              ? const AiSelection(provider: AiProvider.anthropic, apiKey: 'k')
+              : null,
+          (_) => interpreter,
+          ResolvePhotoDishUseCase(
+            _NoResolver(),
+            (query, _) async => [?basics[query]],
+          ),
+        ),
+      );
+    }
+
+    tearDown(
+      () => GetIt.instance.unregister<SuggestRecipeIngredientsUseCase>(),
+    );
+
+    Future<void> pumpNew(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1080, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app(null));
+      await tester.pumpAndSettle();
+    }
+
+    Finder suggest() =>
+        find.bySemanticsIdentifier('recipe-builder-suggest-ingredients');
+    Finder description() =>
+        find.widgetWithText(TextField, l10nEn.recipeDescriptionLabel);
+
+    testWidgets('without AI set up there is no button', (tester) async {
+      register(available: false);
+      await pumpNew(tester);
+
+      expect(suggest(), findsNothing);
+      expect(find.text(l10nEn.recipeDescriptionSuggestHelper), findsNothing);
+    });
+
+    testWidgets('fills name and ingredients, marked as suggested, and says '
+        'what was not found', (tester) async {
+      register(available: true);
+      await pumpNew(tester);
+
+      expect(find.text(l10nEn.recipeDescriptionSuggestHelper), findsOneWidget);
+      expect(
+        tester.widget<TextButton>(
+          find.descendant(of: suggest(), matching: find.byType(TextButton)),
+        ).onPressed,
+        isNull,
+        reason: 'nothing to read yet',
+      );
+
+      await tester.enterText(
+        description(),
+        'Pfannkuchen aus 250 g Mehl und einem halben Liter Milch',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(suggest());
+      await tester.pumpAndSettle();
+
+      expect(interpreter.sawDescription, contains('250 g Mehl'));
+      expect(find.widgetWithText(TextField, 'Pfannkuchen'), findsOneWidget);
+      expect(find.text('Weizenmehl'), findsOneWidget);
+      expect(find.text('Milch'), findsOneWidget);
+      expect(
+        find.bySemanticsIdentifier('recipe-ingredient-estimated'),
+        findsNWidgets(2),
+      );
+      expect(
+        find.textContaining(l10nEn.recipeDescriptionEstimatedHint),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Zauberpulver'), findsOneWidget);
+    });
+
+    testWidgets('asking again adds no food twice', (tester) async {
+      register(available: true);
+      await pumpNew(tester);
+
+      await tester.enterText(description(), 'Pfannkuchen');
+      await tester.pumpAndSettle();
+      await tester.tap(suggest());
+      await tester.pumpAndSettle();
+      await tester.tap(suggest());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Weizenmehl'), findsOneWidget);
+      expect(find.text('Milch'), findsOneWidget);
     });
   });
 }

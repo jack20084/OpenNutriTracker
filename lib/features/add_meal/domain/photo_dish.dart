@@ -132,13 +132,19 @@ const photoDishMaxQueryLength = 80;
 /// - When the estimates add up to more than [photoDishMaxGramsTotal], none
 ///   of them is believed.
 /// - At most [photoDishMaxIngredients] items are kept.
+/// - [maxGramsPerIngredient] and [maxGramsTotal] default to the bounds for
+///   one plate; a whole recipe read from a description passes wider ones.
 /// - A missing or unknown `kind` is read from the items: one item is a
 ///   single food, more are a dish.
 ///
 /// Raises, as [mealItemsFromJson] does, when `items` is missing or every
 /// entry in it was dropped: that is a reply other than the one asked for,
 /// not a photo without food.
-PhotoDish photoDishFromJson(Map<dynamic, dynamic> input) {
+PhotoDish photoDishFromJson(
+  Map<dynamic, dynamic> input, {
+  double maxGramsPerIngredient = photoDishMaxGramsPerIngredient,
+  double maxGramsTotal = photoDishMaxGramsTotal,
+}) {
   final rawItems = input['items'];
   if (rawItems is! List) {
     throw const MealInterpreterException('tool call has no items');
@@ -153,7 +159,10 @@ PhotoDish photoDishFromJson(Map<dynamic, dynamic> input) {
     final trimmed = query.trim();
     if (trimmed.isEmpty || trimmed.length > photoDishMaxQueryLength) continue;
     ingredients.add(
-      PhotoDishIngredient(query: trimmed, grams: _gramsFrom(raw['grams'])),
+      PhotoDishIngredient(
+        query: trimmed,
+        grams: _gramsFrom(raw['grams'], maxGramsPerIngredient),
+      ),
     );
   }
   if (ingredients.isEmpty && rawItems.isNotEmpty) {
@@ -161,7 +170,7 @@ PhotoDish photoDishFromJson(Map<dynamic, dynamic> input) {
   }
 
   final total = ingredients.fold<double>(0, (sum, i) => sum + (i.grams ?? 0));
-  final believable = total <= photoDishMaxGramsTotal;
+  final believable = total <= maxGramsTotal;
 
   final rawName = input['dishName'];
   final name = rawName is String && rawName.trim().isNotEmpty
@@ -184,14 +193,14 @@ PhotoDish photoDishFromJson(Map<dynamic, dynamic> input) {
 
 /// Grams within bounds, rounded to whole grams; null otherwise. A string is
 /// accepted the way [mealItemsFromJson] accepts one.
-double? _gramsFrom(Object? raw) {
+double? _gramsFrom(Object? raw, double max) {
   final value = switch (raw) {
     num n => n.toDouble(),
     String s => double.tryParse(s.replaceAll(',', '.')),
     _ => null,
   };
   if (value == null || !value.isFinite) return null;
-  if (value < photoDishMinGrams || value > photoDishMaxGramsPerIngredient) {
+  if (value < photoDishMinGrams || value > max) {
     return null;
   }
   return value.roundToDouble();
