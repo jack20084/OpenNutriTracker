@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:opennutritracker/features/add_meal/data/basic_foods/basic_food_catalogue.dart';
 import 'package:opennutritracker/core/utils/ai_credential_storage.dart';
 import 'package:opennutritracker/features/add_meal/data/model_dish_description_interpreter.dart';
 import 'package:opennutritracker/features/add_meal/domain/dish_description_interpreter.dart';
@@ -143,6 +146,31 @@ void main() {
       expect(dish.ingredients.map((i) => i.grams), [2500, 1000]);
     });
 
+    test('hands the model the basic foods and asks it to break a dough or '
+        'sauce down', () async {
+      final api = _FakeApi({'items': []});
+
+      await ModelDishDescriptionInterpreter(
+        api,
+        basicFoodNames: (languageCode) async =>
+            languageCode == 'de' ? ['Weizen Mehl, Type 405', 'Olivenöl'] : [],
+      ).interpret('Pizza mit Zucchini', localeCode: 'de');
+
+      expect(api.system, contains('Weizen Mehl, Type 405; Olivenöl'));
+      expect(api.system, contains('pizza dough'));
+    });
+
+    test('a list that cannot be read is no reason to fail', () async {
+      final api = _FakeApi({'items': []});
+
+      await ModelDishDescriptionInterpreter(
+        api,
+        basicFoodNames: (_) async => throw StateError('no asset'),
+      ).interpret('Pizza');
+
+      expect(api.system, isNot(contains('Basic foods the app knows')));
+    });
+
     test('an empty description makes no call', () async {
       final api = _FakeApi({'items': []});
 
@@ -242,5 +270,26 @@ void main() {
         RecipeSuggestionFailure.transient,
       );
     });
+  });
+
+  // The names the model is given have to come back to the entry they name,
+  // or giving them is worse than not: the model would copy a name exactly
+  // and land on its neighbour.
+  test('every bundled name finds its own entry first', () {
+    final foods = parseBasicFoods(
+      File(BasicFoodCatalogue.assetPath).readAsStringSync(),
+    );
+    for (final languageCode in ['de', 'en']) {
+      for (final food in foods) {
+        final name = food.names[languageCode];
+        if (name == null) continue;
+        final found = searchBasicFoods(foods, name, languageCode: languageCode);
+        expect(
+          found.first.blsCode,
+          food.blsCode,
+          reason: '"$name" ($languageCode) found ${found.first.names}',
+        );
+      }
+    }
   });
 }

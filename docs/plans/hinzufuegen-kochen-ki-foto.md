@@ -415,7 +415,15 @@ das Feld leer ist.
 - [x] Texte Englisch und Deutsch, Semantics `recipe-builder-suggest-ingredients`.
 - [x] Doku: `docs/ai-architecture.md` (Abschnitt, Guardrail, Code-Map), README.
 - [x] Tests: `suggest_recipe_ingredients_test.dart`, drei Widget-Tests im Builder.
-- [ ] Am Gerät mit echtem Schlüssel prüfen, ob die Mengen sinnvoll geschätzt werden.
+- [x] **Gerätetest 2026-11-29, Fehler gefunden:** Pizza-Beschreibung ergab „Heringe In
+      Tomatensauce“ für die Soße und „Pizzateig“ nicht gefunden. Ursachen: Die passenden
+      OFF-Treffer sind Textsuche-Treffer ohne Nährwerte und wurden übersprungen, bis nur noch ein
+      schlecht passender übrig war; die KI lieferte fertige Komponenten statt Grundzutaten.
+- [x] Behoben: Mindestpunktzahl 0,6 für Treffer aus der Suche (Hering: 0,5), bis zu drei
+      vollständige OFF-Datensätze nachladen (Tomatensauce 40 kcal, Pizzateig 259 kcal gegen die
+      echte API geprüft), Basisliste im Prompt (Foto und Beschreibung), selbstgemachte Teige und
+      Soßen in Grundzutaten zerlegen. Test: jeder Name der Basisliste findet seinen eigenen Eintrag.
+- [ ] Erneut am Gerät prüfen.
 
 ---
 

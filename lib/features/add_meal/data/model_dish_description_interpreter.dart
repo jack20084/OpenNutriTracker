@@ -10,8 +10,10 @@ import 'package:opennutritracker/features/add_meal/domain/meal_items_api.dart';
 /// recipe rather than of one plate.
 class ModelDishDescriptionInterpreter implements DishDescriptionInterpreter {
   final MealItemsApi _api;
+  final BasicFoodNames? _basicFoodNames;
 
-  ModelDishDescriptionInterpreter(this._api);
+  ModelDishDescriptionInterpreter(this._api, {BasicFoodNames? basicFoodNames})
+    : _basicFoodNames = basicFoodNames;
 
   static const _systemPrompt = '''
 The user describes a recipe they cook, in their own words. List its
@@ -23,6 +25,11 @@ Rules:
 - List every ingredient the description names. When it only names the dish
   ("Pfannkuchen", "Spaghetti Bolognese"), list the ingredients that dish
   typically contains.
+- Break anything made in the kitchen into what it is made of: a pizza dough
+  becomes flour, yeast and oil; a tomato sauce becomes canned tomatoes,
+  onion and oil; a batter becomes flour, milk and eggs. Only a product the
+  user says they buy ready-made ("fertiger Pizzateig", "Pesto aus dem
+  Glas") stays one ingredient, named as that product.
 - Name every ingredient as a generic basic food in the user's language, the
   way a food table names it ("Weizenmehl", "Ei", "Tomate", "Olivenöl",
   "Hackfleisch gemischt"). No brands, no amounts in the name.
@@ -62,11 +69,14 @@ Rules:
       clipped,
     ].join('\n');
 
+    final names = await readBasicFoodNames(_basicFoodNames, localeCode);
+    final system = [
+      _systemPrompt,
+      if (localeCode != null) 'The user\'s app language is "$localeCode".',
+    ].join('\n');
     final input = await _api.requestToolInput(
       content: MealTextContent(content),
-      system: localeCode == null
-          ? _systemPrompt
-          : '$_systemPrompt\nThe user\'s app language is "$localeCode".',
+      system: system + basicFoodNamesPrompt(names),
       tool: photoDishTool,
     );
     final dish = photoDishFromJson(

@@ -205,3 +205,34 @@ double? _gramsFrom(Object? raw, double max) {
   }
   return value.roundToDouble();
 }
+
+/// The names of the bundled basic foods in the user's language, for a
+/// model to name ingredients by. Null when no list is wired in.
+typedef BasicFoodNames = Future<List<String>> Function(String? languageCode);
+
+/// The part of a dish prompt that hands a model the bundled basic foods:
+/// an ingredient named exactly as one of them is found offline and with
+/// the food table's own values, where a free-form name may go to a product
+/// search that answers with something else. Empty for an empty list.
+String basicFoodNamesPrompt(List<String> names) {
+  if (names.isEmpty) return '';
+  return '''
+
+Basic foods the app knows exactly. When an ingredient is one of these, use
+the name exactly as written here; otherwise use a generic name of your own:
+${names.join('; ')}''';
+}
+
+/// Reads [names] for [localeCode], or none when [names] is null or fails:
+/// the list makes the answer better, and is never a reason to fail it.
+Future<List<String>> readBasicFoodNames(
+  BasicFoodNames? names,
+  String? localeCode,
+) async {
+  if (names == null) return const [];
+  try {
+    return await names(localeCode);
+  } catch (_) {
+    return const [];
+  }
+}

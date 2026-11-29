@@ -17,8 +17,10 @@ import 'package:opennutritracker/features/add_meal/domain/photo_dish.dart';
 /// privacy handling applies unchanged; only the tool and the prompt differ.
 class ModelMealDishPhotoInterpreter implements MealDishPhotoInterpreter {
   final MealItemsApi _api;
+  final BasicFoodNames? _basicFoodNames;
 
-  ModelMealDishPhotoInterpreter(this._api);
+  ModelMealDishPhotoInterpreter(this._api, {BasicFoodNames? basicFoodNames})
+    : _basicFoodNames = basicFoodNames;
 
   static const _contentPrompt =
       'Identify the dish in this photo and list its ingredients.';
@@ -44,15 +46,18 @@ Rules:
 
   @override
   Future<PhotoDish> interpret(MealPhoto photo, {String? localeCode}) async {
+    final names = await readBasicFoodNames(_basicFoodNames, localeCode);
+    final system = [
+      _systemPrompt,
+      if (localeCode != null) 'The user\'s app language is "$localeCode".',
+    ].join('\n');
     final input = await _api.requestToolInput(
       content: MealPhotoContent(
         mediaType: photo.mediaType,
         base64Data: base64Encode(photo.bytes),
         prompt: _contentPrompt,
       ),
-      system: localeCode == null
-          ? _systemPrompt
-          : '$_systemPrompt\nThe user\'s app language is "$localeCode".',
+      system: system + basicFoodNamesPrompt(names),
       tool: photoDishTool,
     );
     return photoDishFromJson(input);
