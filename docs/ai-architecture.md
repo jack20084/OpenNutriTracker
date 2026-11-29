@@ -17,6 +17,7 @@ pays no provider.
 2. [A typed meal, end to end](#a-typed-meal-end-to-end)
 3. [A photo, end to end](#a-photo-end-to-end)
    - [A photo read as a dish](#a-photo-read-as-a-dish)
+   - [A recipe described in words](#a-recipe-described-in-words)
 4. [Where a request goes](#where-a-request-goes)
 5. [Choosing a provider](#choosing-a-provider)
 6. [A server you run: the probe](#a-server-you-run-the-probe)
@@ -290,6 +291,26 @@ first, then the usual resolver; a food without an energy value is never taken.
 All three clients send the dish tool through the same seam (`MealItemsApi.requestToolInput`), so
 every provider, guard and pin above applies unchanged; only the tool and the prompt differ.
 
+### A recipe described in words
+
+The recipe builder's description field doubles as input. With a provider set up, it grows a
+**Suggest ingredients** button: the description, the recipe's name and its servings go to the model
+as text, through the same dish tool and the same seam, and come back as ingredients with grams for
+the whole recipe. Amounts the user wrote ("500 g Hack", "2 Zwiebeln") are converted; anything else
+is estimated for the stated servings, or for four.
+
+Everything after that is the dish path above: ingredients are matched with the basic foods first,
+every added amount is marked *Estimated* until edited, the note above the list says the amounts
+were suggested from the description and names what nothing matched, and nothing is saved until
+the user saves the recipe. A food already in the recipe is not added twice, so asking again after
+editing the text only adds what is new.
+
+The bounds are those of a pot rather than a plate: up to 5000 g per ingredient and 15000 g in
+all ([`dish_description_interpreter.dart`](../lib/features/add_meal/domain/dish_description_interpreter.dart)),
+enforced by the same `photoDishFromJson`. Unlike the typed-meal path there is no parser to fall
+back to, since it reads "2 eggs, 1 toast" rather than a recipe written as prose, so a failure is
+reported in a snackbar and the builder stays as it was.
+
 ## Where a request goes
 
 ```mermaid
@@ -517,6 +538,7 @@ Independent checks, not a sequence. Each one is pinned by a test that fails if i
 | Dart-side re-validation | a reply that ignored the schema | [`meal_text_parser.dart`](../lib/features/add_meal/util/meal_text_parser.dart) | [`meal_text_parser_test.dart`](../test/unit_test/meal_text_parser_test.dart) |
 | Dish photo: no nutrition, bounded estimates | a calorie field, or an implausible weight, from the dish tool | [`photo_dish.dart`](../lib/features/add_meal/domain/photo_dish.dart) | [`photo_dish_test.dart`](../test/unit_test/photo_dish_test.dart) — *nutrition the model added goes nowhere*; *a weight out of bounds keeps the food and loses the number*; *the schema carries no nutrition field* |
 | Dish photo estimates shown as estimates | a model's grams logged unseen | [`recipe_builder_screen.dart`](../lib/features/recipes/presentation/screens/recipe_builder_screen.dart), [`meal_detail_screen.dart`](../lib/features/meal_detail/meal_detail_screen.dart) | [`recipe_builder_screen_test.dart`](../test/features/recipes/presentation/screens/recipe_builder_screen_test.dart) — *editing an ingredient takes its estimated mark away*; [`default_to_raw_food_units_screen_test.dart`](../test/features/meal_detail/default_to_raw_food_units_screen_test.dart) — *wins over the serving, and says it is an estimate* |
+| Described recipe: no nutrition, bounded, shown as estimates | a calorie field or an implausible weight from a description, or its grams saved unseen | [`model_dish_description_interpreter.dart`](../lib/features/add_meal/data/model_dish_description_interpreter.dart), [`recipe_builder_screen.dart`](../lib/features/recipes/presentation/screens/recipe_builder_screen.dart) | [`suggest_recipe_ingredients_test.dart`](../test/unit_test/suggest_recipe_ingredients_test.dart) — *a whole recipe may weigh more than one plate*; [`recipe_builder_screen_test.dart`](../test/features/recipes/presentation/screens/recipe_builder_screen_test.dart) — *fills name and ingredients, marked as suggested, and says what was not found* |
 | Counts only from a photo | an amount nobody stated arriving as if somebody had | [`model_meal_photo_interpreter.dart`](../lib/features/add_meal/data/model_meal_photo_interpreter.dart) | [`model_meal_photo_interpreter_test.dart`](../test/unit_test/model_meal_photo_interpreter_test.dart) — *a measured amount loses both its unit and its number*; *a fractional amount is not a count, so it goes too* |
 | Payload never logged by a client | the meal you typed, or a photo, reaching a log or an error string from a failed send | all three clients | contract test — *a failing send puts the payload in neither the error nor the log*; *a photo never reaches the error or the log either* |
 | Response body withheld on rejection | a provider's error text carrying your content back into a log | all three clients | contract test — *a rejected request does not carry the response body* |
@@ -576,6 +598,9 @@ address**. An IPv4-only check would never have seen where the connection actuall
 | [`photo_dish.dart`](../lib/features/add_meal/domain/photo_dish.dart) | A photo read as a dish: the dish tool, its schema, and its checks |
 | [`model_meal_dish_photo_interpreter.dart`](../lib/features/add_meal/data/model_meal_dish_photo_interpreter.dart) | Prompt for reading a photo as a dish |
 | [`resolve_photo_dish_usecase.dart`](../lib/features/add_meal/domain/usecase/resolve_photo_dish_usecase.dart) | Matching a dish's ingredients to foods, basic foods first |
+| [`dish_description_interpreter.dart`](../lib/features/add_meal/domain/dish_description_interpreter.dart) | What "read this recipe description" means, and its bounds |
+| [`model_dish_description_interpreter.dart`](../lib/features/add_meal/data/model_dish_description_interpreter.dart) | Prompt for reading a recipe description as ingredients |
+| [`suggest_recipe_ingredients_usecase.dart`](../lib/features/recipes/domain/usecase/suggest_recipe_ingredients_usecase.dart) | The recipe builder's Suggest ingredients: read, match, report failures |
 | [`meal_interpreter_exception.dart`](../lib/features/add_meal/domain/meal_interpreter_exception.dart) | The failure kinds every client classifies into |
 | [`anthropic_meal_items_api.dart`](../lib/features/add_meal/data/anthropic_meal_items_api.dart) | Anthropic Messages wire format |
 | [`openai_meal_items_api.dart`](../lib/features/add_meal/data/openai_meal_items_api.dart) | OpenAI Responses wire format |
