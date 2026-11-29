@@ -394,6 +394,29 @@ Branch `chore/add-screen-wrap-up` (auf Phase 4).
 ```
 Bewusst nicht als `70.txt` angelegt: Versionsnummer und Build gehören zum Release-Vorgang.
 
+## Phase 6 – Rezept aus Beschreibung (umgesetzt 2026-11-29, ohne Gerätetest)
+
+Branch `feat/recipe-from-description` (von `main` nach dem Merge von Phase 5).
+
+Ablauf: Rezept-Builder → Beschreibung in eigenen Worten („Pfannkuchen aus 250 g Mehl, einem halben
+Liter Milch und 3 Eiern“) → „Zutaten vorschlagen“ → Modell liest den Text mit dem Dish-Tool →
+Zutaten werden wie beim Foto zugeordnet (Basisliste zuerst) → angehängt, jede Menge „Geschätzt“,
+Hinweis „aus der Beschreibung vorgeschlagen“ und nicht gefundene Zutaten. Name wird gesetzt, wenn
+das Feld leer ist.
+
+- [x] `DishDescriptionInterpreter` + `ModelDishDescriptionInterpreter`: gleiches Tool, eigener
+      Prompt (genannte Mengen umrechnen, sonst für die Portionen bzw. 4 schätzen, roh gewogen),
+      Name und Portionen gehen mit, Text max. 3.000 Zeichen.
+- [x] Grenzen für einen ganzen Topf: 5.000 g je Zutat, 15.000 g gesamt
+      (`photoDishFromJson` mit Parametern, Foto-Grenzen unverändert).
+- [x] `SuggestRecipeIngredientsUseCase`: Knopf nur mit eingerichteter KI, Fehler als Snackbar
+      (vorhandene Texte für Schlüssel, Guthaben, Modell, Server, Zeitüberschreitung; neu: allgemein).
+- [x] Zweites Antippen fügt kein Lebensmittel doppelt hinzu.
+- [x] Texte Englisch und Deutsch, Semantics `recipe-builder-suggest-ingredients`.
+- [x] Doku: `docs/ai-architecture.md` (Abschnitt, Guardrail, Code-Map), README.
+- [x] Tests: `suggest_recipe_ingredients_test.dart`, drei Widget-Tests im Builder.
+- [ ] Am Gerät mit echtem Schlüssel prüfen, ob die Mengen sinnvoll geschätzt werden.
+
 ---
 
 ## Risiken
@@ -423,4 +446,5 @@ Bewusst nicht als `70.txt` angelegt: Versionsnummer und Build gehören zum Relea
 | 2 Kachel-Screen | `feat/add-screen-tiles` (auf Phase 1) | umgesetzt, im Simulator getestet, committet | |
 | 3 Kochen-Modus | `feat/cook-mode` (auf Phase 2) | umgesetzt, im Simulator getestet, committet | |
 | 4 KI-Foto → Rezept | `feat/ai-photo-recipe` (auf Phase 3) | umgesetzt, Tests grün, auf dem iPhone installiert | |
-| 5 Abschluss | `chore/add-screen-wrap-up` (auf Phase 4) | erledigt, Android und Phase-0-Messung offen | |
+| 5 Abschluss | `chore/add-screen-wrap-up` (auf Phase 4) | erledigt, Android und Phase-0-Messung offen | #1 (Fork, gemergt) |
+| 6 Rezept aus Beschreibung | `feat/recipe-from-description` (von `main`) | umgesetzt, Tests grün, Gerätetest offen | |
