@@ -822,8 +822,10 @@ void main() {
           servingSize: '45 g',
           detailed: true,
         );
-        await _openAddMeal(tester, []);
+        // Gated before the screen opens, so the tile's own prefetch is
+        // still waiting too when it is tapped.
         final gate = _products.gate = Completer<void>();
+        await _openAddMeal(tester, []);
         await _tapPlus(tester, 'Granola');
         await tester.pump();
 
@@ -936,6 +938,30 @@ void main() {
       expect(write.amount, '45.0');
     });
 
+    testWidgets('a thin hit\'s tile offers its serving before any tap', (
+      tester,
+    ) async {
+      await _register([_meal('Granola', source: MealSourceEntity.off)]);
+      _products.full = _meal(
+        'Granola',
+        source: MealSourceEntity.off,
+        servingQuantity: 45,
+        servingSize: '45 g',
+        detailed: true,
+      );
+      await _openAddMeal(tester, []);
+      await tester.pumpAndSettle();
+
+      expect(_products.lookups, 1);
+      expect(
+        find.descendant(
+          of: _card('Granola'),
+          matching: find.textContaining('1 ${l10nEn.servingLabel}'),
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('a tile tap keeps the thin record when the lookup fails', (
       tester,
     ) async {
@@ -965,10 +991,12 @@ void main() {
         servingSize: '45 g',
         detailed: true,
       );
+      // Gated before the screen opens, so the tile's own prefetch is still
+      // waiting too when it is tapped.
+      final gate = _products.gate = Completer<void>();
       await _openAddMeal(tester, []);
       await _tapPlus(tester, 'Oats');
       await tester.pumpAndSettle();
-      final gate = _products.gate = Completer<void>();
 
       await _tapPlus(tester, 'Granola');
       await tester.pump();
