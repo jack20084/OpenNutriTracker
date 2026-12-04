@@ -274,6 +274,24 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           fatsIntakeG: totalFatsIntake.round(),
           fatsGoalG: totalFatsGoal.round(),
         ),
+        meals: CalorieWidgetMeals(
+          breakfast: CalorieWidgetMeal(
+            kcal: getTotalKcal(breakfastIntakeList).round(),
+            targetKcal: breakfastKcalTarget.round(),
+          ),
+          lunch: CalorieWidgetMeal(
+            kcal: getTotalKcal(lunchIntakeList).round(),
+            targetKcal: lunchKcalTarget.round(),
+          ),
+          dinner: CalorieWidgetMeal(
+            kcal: getTotalKcal(dinnerIntakeList).round(),
+            targetKcal: dinnerKcalTarget.round(),
+          ),
+          snack: CalorieWidgetMeal(
+            kcal: getTotalKcal(snackIntakeList).round(),
+            targetKcal: snackKcalTarget.round(),
+          ),
+        ),
       );
     });
   }
@@ -285,6 +303,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     required DateTime logicalDay,
     required int generation,
     CalorieWidgetMacros? macros,
+    CalorieWidgetMeals? meals,
   }) async {
     final snapshot = CalorieWidgetSnapshot.fromHome(
       consumedKcal: consumedKcal,
@@ -292,6 +311,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       offsetMinutes: offsetMinutes,
       logicalDay: logicalDay,
       macros: macros,
+      meals: meals,
     );
     try {
       await _calorieWidgetStore.write(

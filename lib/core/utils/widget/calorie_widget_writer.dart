@@ -143,6 +143,13 @@ class HomeWidgetCalorieStore implements CalorieWidgetStore {
         iOSName: CalorieWidgetSnapshot.iosWidgetKind,
         qualifiedAndroidName: CalorieWidgetSnapshot.androidWidgetQualifiedName,
       );
+      // The meals widget reads the same keys. It exists on iOS only, and
+      // the plugin's Android side would reject a call without a provider.
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        await HomeWidget.updateWidget(
+          iOSName: CalorieWidgetSnapshot.iosMealsWidgetKind,
+        );
+      }
     } on MissingPluginException {
       // Tests and platforms without the plugin skip the reload.
     } on PlatformException {

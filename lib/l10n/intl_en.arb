@@ -618,6 +618,14 @@
   "mealSizeLabel": "Pack size",
   "mealSizeLabelImperial": "Pack size (oz/fl oz)",
   "mealUnitLabel": "Meal unit",
+  "mealsWidgetDescription": "Today's meals with their calories. Tap + to add to a meal.",
+  "@mealsWidgetDescription": {
+    "description": "Subtitle of the meals widget in the iOS widget gallery. The widget lists breakfast, lunch, dinner and snacks with a + button each."
+  },
+  "mealsWidgetTitle": "Today's meals",
+  "@mealsWidgetTitle": {
+    "description": "Title of the iOS meals widget, shown in the widget gallery and at the top of the widget."
+  },
   "micronutrientsLabel": "Micronutrients",
   "milliliterUnit": "ml",
   "missingProductInfo": "Product missing required kcal or macronutrients information",

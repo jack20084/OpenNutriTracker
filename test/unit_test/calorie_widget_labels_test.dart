@@ -33,6 +33,14 @@ void main() {
       'carbs': 'carbs',
       'fat': 'fat',
       'gram': 'g',
+      'mealsTitle': "Today's meals",
+      'mealsDescription':
+          "Today's meals with their calories. Tap + to add to a meal.",
+      'breakfast': 'Breakfast',
+      'lunch': 'Lunch',
+      'dinner': 'Dinner',
+      'snack': 'Snack',
+      'add': 'Add',
     });
     expect(labels.figureJson(), {
       'goal': 'of 2001',

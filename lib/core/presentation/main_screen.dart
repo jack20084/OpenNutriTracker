@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/presentation/widgets/add_item_bottom_sheet.dart';
@@ -7,6 +9,9 @@ import 'package:opennutritracker/core/utils/health_rationale_service.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/meal_type_suggester.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
+import 'package:opennutritracker/core/utils/widget/meal_widget_link.dart';
+import 'package:opennutritracker/features/add_meal/presentation/add_meal_screen.dart';
+import 'package:opennutritracker/features/add_meal/presentation/add_meal_type.dart';
 import 'package:opennutritracker/features/diary/diary_page.dart';
 import 'package:opennutritracker/core/presentation/widgets/home_appbar.dart';
 import 'package:opennutritracker/features/home/home_page.dart';
@@ -31,6 +36,10 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   /// screen twice — but it would spend two channel round trips finding out.
   bool _checkingHealthRationale = false;
 
+  /// The meals widget's "+" links while this screen is up.
+  StreamSubscription<Uri?>? _widgetLinks;
+  bool _disposed = false;
+
   late List<Widget> _bodyPages;
   late List<PreferredSizeWidget> _appbarPages;
 
@@ -39,12 +48,34 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _loadConfigDrivenUi();
+    _listenToWidgetLinks();
   }
 
   @override
   void dispose() {
+    _disposed = true;
+    _widgetLinks?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  Future<void> _listenToWidgetLinks() async {
+    final subscription = await MealWidgetLink.listen(_openAddMealFromWidget);
+    if (_disposed) {
+      await subscription?.cancel();
+      return;
+    }
+    _widgetLinks = subscription;
+  }
+
+  /// A "+" on the meals widget: Add Meal for that meal and today, on top of
+  /// whatever was open, as the in-app "+" on a meal does.
+  void _openAddMealFromWidget(AddMealType type) {
+    if (!mounted) return;
+    Navigator.of(context).pushNamed(
+      NavigationOptions.addMealRoute,
+      arguments: AddMealScreenArguments(type, DateTime.now()),
+    );
   }
 
   @override
