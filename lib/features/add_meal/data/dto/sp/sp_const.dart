@@ -13,6 +13,20 @@ import 'package:opennutritracker/core/utils/supported_language.dart';
 class SPConst {
   static const maxNumberOfItems = 20;
 
+  /// Whether [url] and [anonKey] name a real Supabase project rather than
+  /// the placeholders `.env.example` ships with (`PROJECT_URL`,
+  /// `ANON_KEY`). Anything that is not an http(s) address with a host, or
+  /// an empty or placeholder key, counts as not configured.
+  static bool isBackendConfigured(String url, String anonKey) {
+    final uri = Uri.tryParse(url.trim());
+    final validUrl =
+        uri != null &&
+        (uri.scheme == 'https' || uri.scheme == 'http') &&
+        uri.host.isNotEmpty;
+    final key = anonKey.trim();
+    return validUrl && key.isNotEmpty && key != 'ANON_KEY';
+  }
+
   // Relations
   static const foodSummaryTable = 'food_summary';
   static const foodTranslationTable = 'food_translation';

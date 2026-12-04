@@ -141,4 +141,16 @@ void main() {
       reason: 'no request body carried the term: $bodies',
     );
   });
+
+  test('a build without backend credentials never calls the backend', () async {
+    // A build from an untouched `.env.example` has placeholder credentials,
+    // so every call would fail and the search would warn that a source did
+    // not respond. The search answers empty instead, without a request.
+    final results = await SpFoodDataSource(
+      backendConfigured: false,
+    ).fetchSearchWordResults(term);
+
+    expect(results, isEmpty);
+    expect(http_.sent, isEmpty);
+  });
 }
