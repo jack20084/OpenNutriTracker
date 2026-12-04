@@ -5,7 +5,8 @@
   "Names and every nutrient value come from the BLS file itself;",
   "tool/generate_basic_foods.py reads them and writes assets/data/basic_foods.json.",
   "Order matters: within equally good matches the search keeps this order,",
-  "so the most common variant of a food comes first."
+  "so the most common variant of a food comes first.",
+  "Each entry's portion is a hand-estimated household amount (1 Ei, 1 EL, 1 Scheibe), not a BLS value; it makes the app open the food in portions instead of grams."
  ],
  "foods": [
   {
@@ -22,6 +23,13 @@
      "wheat flour",
      "plain flour"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -36,6 +44,13 @@
      "flour",
      "wheat flour"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -50,6 +65,13 @@
      "flour",
      "wheat flour"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -65,6 +87,13 @@
      "wholemeal flour",
      "whole wheat flour"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -79,6 +108,13 @@
      "flour",
      "spelt flour"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -92,6 +128,13 @@
      "flour",
      "rye flour"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -106,6 +149,13 @@
      "starch",
      "potato starch"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -121,6 +171,13 @@
      "cornstarch",
      "corn starch"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -137,6 +194,13 @@
      "rolled oats",
      "porridge oats"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 50
    }
   },
   {
@@ -150,6 +214,13 @@
      "rice",
      "white rice"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -164,6 +235,13 @@
      "cooked rice",
      "boiled rice"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 180
    }
   },
   {
@@ -178,6 +256,13 @@
      "rice",
      "brown rice"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -192,6 +277,13 @@
      "brown rice",
      "cooked rice"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 180
    }
   },
   {
@@ -210,6 +302,13 @@
      "noodles",
      "spaghetti"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -227,6 +326,13 @@
      "spaghetti",
      "cooked pasta"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 220
    }
   },
   {
@@ -242,6 +348,13 @@
      "whole wheat pasta",
      "pasta"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -257,6 +370,13 @@
      "egg pasta",
      "noodles"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -268,6 +388,13 @@
     "en": [
      "couscous"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -279,6 +406,13 @@
     "en": [
      "bulgur"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -290,6 +424,13 @@
     "en": [
      "quinoa"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -302,6 +443,13 @@
     "en": [
      "semolina"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 12
    }
   },
   {
@@ -315,6 +463,13 @@
      "bread",
      "white bread"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 40
    }
   },
   {
@@ -329,6 +484,13 @@
      "bread",
      "rye bread"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 45
    }
   },
   {
@@ -343,6 +505,13 @@
      "wholemeal bread",
      "whole grain bread"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 50
    }
   },
   {
@@ -357,6 +526,13 @@
      "toast",
      "bread"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 25
    }
   },
   {
@@ -373,6 +549,13 @@
      "bread roll",
      "bun"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 55
    }
   },
   {
@@ -386,6 +569,13 @@
      "yeast",
      "dry yeast"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Päckchen",
+     "en": "1 sachet"
+    },
+    "grams": 7
    }
   },
   {
@@ -399,6 +589,13 @@
      "yeast",
      "fresh yeast"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Würfel",
+     "en": "1 cube"
+    },
+    "grams": 42
    }
   },
   {
@@ -410,6 +607,13 @@
     "en": [
      "baking powder"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Päckchen",
+     "en": "1 sachet"
+    },
+    "grams": 15
    }
   },
   {
@@ -423,6 +627,13 @@
      "sugar",
      "white sugar"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -437,6 +648,13 @@
      "sugar",
      "brown sugar"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -448,6 +666,13 @@
     "en": [
      "honey"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -460,6 +685,13 @@
     "en": [
      "jam"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -474,6 +706,13 @@
      "chocolate spread",
      "hazelnut spread"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -487,6 +726,13 @@
      "cocoa",
      "cocoa powder"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -501,6 +747,13 @@
      "chocolate",
      "dark chocolate"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -514,6 +767,13 @@
      "chocolate",
      "milk chocolate"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -527,6 +787,13 @@
      "salt",
      "table salt"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Prise",
+     "en": "1 pinch"
+    },
+    "grams": 0.5
    }
   },
   {
@@ -540,6 +807,13 @@
      "salt",
      "iodised salt"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Prise",
+     "en": "1 pinch"
+    },
+    "grams": 0.5
    }
   },
   {
@@ -554,6 +828,13 @@
      "egg",
      "eggs"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ei",
+     "en": "1 egg"
+    },
+    "grams": 60
    }
   },
   {
@@ -570,6 +851,13 @@
      "eggs",
      "boiled egg"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ei",
+     "en": "1 egg"
+    },
+    "grams": 60
    }
   },
   {
@@ -584,6 +872,13 @@
      "fried egg",
      "egg"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ei",
+     "en": "1 egg"
+    },
+    "grams": 55
    }
   },
   {
@@ -596,6 +891,13 @@
     "en": [
      "egg yolk"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Eigelb",
+     "en": "1 yolk"
+    },
+    "grams": 18
    }
   },
   {
@@ -608,6 +910,13 @@
     "en": [
      "egg white"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Eiweiß",
+     "en": "1 egg white"
+    },
+    "grams": 35
    }
   },
   {
@@ -621,6 +930,13 @@
      "milk",
      "whole milk"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -635,6 +951,13 @@
      "low-fat milk",
      "semi-skimmed milk"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -648,6 +971,13 @@
      "milk",
      "uht milk"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -659,6 +989,13 @@
     "en": [
      "buttermilk"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -670,6 +1007,13 @@
     "en": [
      "butter"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -683,6 +1027,13 @@
      "cream",
      "whipping cream"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -696,6 +1047,13 @@
     "en": [
      "sour cream"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -710,6 +1068,13 @@
      "yoghurt",
      "plain yogurt"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 150
    }
   },
   {
@@ -724,6 +1089,13 @@
      "yoghurt",
      "low-fat yogurt"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 150
    }
   },
   {
@@ -736,6 +1108,13 @@
     "en": [
      "quark"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 30
    }
   },
   {
@@ -748,6 +1127,13 @@
     "en": [
      "quark"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 30
    }
   },
   {
@@ -759,6 +1145,13 @@
     "en": [
      "skyr"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 150
    }
   },
   {
@@ -771,6 +1164,13 @@
     "en": [
      "cottage cheese"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 200
    }
   },
   {
@@ -783,6 +1183,13 @@
     "en": [
      "cream cheese"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 20
    }
   },
   {
@@ -796,6 +1203,13 @@
      "cheese",
      "gouda"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 25
    }
   },
   {
@@ -810,6 +1224,13 @@
      "emmental",
      "swiss cheese"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 25
    }
   },
   {
@@ -823,6 +1244,13 @@
      "cheese",
      "mozzarella"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Kugel",
+     "en": "1 ball"
+    },
+    "grams": 125
    }
   },
   {
@@ -836,6 +1264,13 @@
      "cheese",
      "parmesan"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -850,6 +1285,13 @@
      "cheese",
      "feta"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Packung",
+     "en": "1 pack"
+    },
+    "grams": 200
    }
   },
   {
@@ -863,6 +1305,13 @@
      "cheese",
      "camembert"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ecke",
+     "en": "1 wedge"
+    },
+    "grams": 30
    }
   },
   {
@@ -877,6 +1326,13 @@
      "cheese",
      "halloumi"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 40
    }
   },
   {
@@ -890,6 +1346,13 @@
      "oil",
      "olive oil"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -904,6 +1367,13 @@
      "rapeseed oil",
      "canola oil"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -917,6 +1387,13 @@
      "oil",
      "sunflower oil"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -929,6 +1406,13 @@
     "en": [
      "coconut oil"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -940,6 +1424,13 @@
     "en": [
      "margarine"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -953,6 +1444,13 @@
      "mayo",
      "mayonnaise"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -966,6 +1464,13 @@
      "tomato",
      "tomatoes"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 80
    }
   },
   {
@@ -980,6 +1485,13 @@
      "tomatoes",
      "canned tomatoes"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Dose",
+     "en": "1 can"
+    },
+    "grams": 400
    }
   },
   {
@@ -992,6 +1504,13 @@
      "tomato paste",
      "tomato puree"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -1005,6 +1524,13 @@
     "en": [
      "cucumber"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 400
    }
   },
   {
@@ -1020,6 +1546,13 @@
      "bell pepper",
      "red pepper"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -1034,6 +1567,13 @@
      "bell pepper",
      "green pepper"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -1048,6 +1588,13 @@
      "bell pepper",
      "yellow pepper"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -1061,6 +1608,13 @@
      "onion",
      "onions"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 80
    }
   },
   {
@@ -1075,6 +1629,13 @@
      "scallion",
      "green onion"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 20
    }
   },
   {
@@ -1086,6 +1647,13 @@
     "en": [
      "garlic"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Zehe",
+     "en": "1 clove"
+    },
+    "grams": 4
    }
   },
   {
@@ -1102,6 +1670,13 @@
      "carrot",
      "carrots"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 80
    }
   },
   {
@@ -1114,6 +1689,13 @@
     "en": [
      "broccoli"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1125,6 +1707,13 @@
     "en": [
      "cauliflower"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1137,6 +1726,13 @@
      "courgette",
      "zucchini"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 250
    }
   },
   {
@@ -1149,6 +1745,13 @@
      "aubergine",
      "eggplant"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 300
    }
   },
   {
@@ -1160,6 +1763,13 @@
     "en": [
      "spinach"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 30
    }
   },
   {
@@ -1173,6 +1783,13 @@
      "lettuce",
      "butterhead lettuce"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 50
    }
   },
   {
@@ -1186,6 +1803,13 @@
      "lettuce",
      "iceberg lettuce"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 50
    }
   },
   {
@@ -1199,6 +1823,13 @@
      "rocket",
      "arugula"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 20
    }
   },
   {
@@ -1210,6 +1841,13 @@
     "en": [
      "lamb's lettuce"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 20
    }
   },
   {
@@ -1224,6 +1862,13 @@
      "cabbage",
      "white cabbage"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1237,6 +1882,13 @@
     "en": [
      "red cabbage"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1248,6 +1900,13 @@
     "en": [
      "brussels sprouts"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1259,6 +1918,13 @@
     "en": [
      "kohlrabi"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 250
    }
   },
   {
@@ -1271,6 +1937,13 @@
     "en": [
      "leek"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stange",
+     "en": "1 stalk"
+    },
+    "grams": 200
    }
   },
   {
@@ -1283,6 +1956,13 @@
     "en": [
      "celeriac"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 500
    }
   },
   {
@@ -1295,6 +1975,13 @@
     "en": [
      "celery"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stange",
+     "en": "1 stalk"
+    },
+    "grams": 40
    }
   },
   {
@@ -1308,6 +1995,13 @@
      "pumpkin",
      "squash"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 200
    }
   },
   {
@@ -1319,6 +2013,13 @@
     "en": [
      "asparagus"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stange",
+     "en": "1 spear"
+    },
+    "grams": 20
    }
   },
   {
@@ -1330,6 +2031,13 @@
     "en": [
      "radish"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -1343,6 +2051,13 @@
      "beans",
      "green beans"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1354,6 +2069,13 @@
     "en": [
      "peas"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1367,6 +2089,13 @@
      "corn",
      "sweetcorn"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Kolben",
+     "en": "1 cob"
+    },
+    "grams": 150
    }
   },
   {
@@ -1381,6 +2110,13 @@
      "sweetcorn",
      "canned corn"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -1395,6 +2131,13 @@
      "mushroom",
      "mushrooms"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 20
    }
   },
   {
@@ -1406,6 +2149,13 @@
     "en": [
      "avocado"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -1419,6 +2169,13 @@
      "potato",
      "potatoes"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -1434,6 +2191,13 @@
      "potatoes",
      "boiled potatoes"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -1449,6 +2213,13 @@
      "potatoes",
      "jacket potatoes"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -1461,6 +2232,13 @@
     "en": [
      "sweet potato"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 250
    }
   },
   {
@@ -1472,6 +2250,13 @@
     "en": [
      "ginger"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -1483,6 +2268,13 @@
     "en": [
      "parsley"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 4
    }
   },
   {
@@ -1494,6 +2286,13 @@
     "en": [
      "basil"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 10
    }
   },
   {
@@ -1505,6 +2304,13 @@
     "en": [
      "lentils"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -1518,6 +2324,13 @@
      "lentils",
      "red lentils"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -1531,6 +2344,13 @@
      "lentils",
      "cooked lentils"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 180
    }
   },
   {
@@ -1542,6 +2362,13 @@
     "en": [
      "chickpeas"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -1555,6 +2382,13 @@
      "beans",
      "kidney beans"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -1569,6 +2403,13 @@
      "kidney beans",
      "cooked beans"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -1580,6 +2421,13 @@
     "en": [
      "tofu"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -1593,6 +2441,13 @@
      "apple",
      "apples"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -1606,6 +2461,13 @@
      "banana",
      "bananas"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 120
    }
   },
   {
@@ -1620,6 +2482,13 @@
      "orange",
      "oranges"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 180
    }
   },
   {
@@ -1633,6 +2502,13 @@
      "pear",
      "pears"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 160
    }
   },
   {
@@ -1646,6 +2522,13 @@
      "strawberry",
      "strawberries"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 100
    }
   },
   {
@@ -1659,6 +2542,13 @@
      "raspberry",
      "raspberries"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 80
    }
   },
   {
@@ -1674,6 +2564,13 @@
      "blueberry",
      "blueberries"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 80
    }
   },
   {
@@ -1687,6 +2584,13 @@
      "blackberry",
      "blackberries"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 80
    }
   },
   {
@@ -1701,6 +2605,13 @@
      "grapes",
      "grape"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 100
    }
   },
   {
@@ -1712,6 +2623,13 @@
     "en": [
      "kiwi"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 75
    }
   },
   {
@@ -1724,6 +2642,13 @@
     "en": [
      "lemon"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -1736,6 +2661,13 @@
     "en": [
      "lime"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 60
    }
   },
   {
@@ -1747,6 +2679,13 @@
     "en": [
      "mango"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 300
    }
   },
   {
@@ -1758,6 +2697,13 @@
     "en": [
      "pineapple"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 80
    }
   },
   {
@@ -1770,6 +2716,13 @@
     "en": [
      "peach"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -1782,6 +2735,13 @@
     "en": [
      "nectarine"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 140
    }
   },
   {
@@ -1795,6 +2755,13 @@
      "cherry",
      "cherries"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 100
    }
   },
   {
@@ -1810,6 +2777,13 @@
      "plum",
      "plums"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 35
    }
   },
   {
@@ -1823,6 +2797,13 @@
      "melon",
      "watermelon"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 300
    }
   },
   {
@@ -1836,6 +2817,13 @@
      "melon",
      "honeydew melon"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 200
    }
   },
   {
@@ -1851,6 +2839,13 @@
      "tangerine",
      "clementine"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 70
    }
   },
   {
@@ -1862,6 +2857,13 @@
     "en": [
      "grapefruit"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 300
    }
   },
   {
@@ -1875,6 +2877,13 @@
      "raisins",
      "sultanas"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -1886,6 +2895,13 @@
     "en": [
      "dates"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 8
    }
   },
   {
@@ -1899,6 +2915,13 @@
      "almond",
      "almonds"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -1912,6 +2935,13 @@
      "walnut",
      "walnuts"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -1925,6 +2955,13 @@
      "hazelnut",
      "hazelnuts"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -1938,6 +2975,13 @@
      "peanut",
      "peanuts"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -1952,6 +2996,13 @@
      "cashew",
      "cashews"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -1963,6 +3014,13 @@
     "en": [
      "sunflower seeds"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -1974,6 +3032,13 @@
     "en": [
      "pumpkin seeds"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -1987,6 +3052,13 @@
      "chia",
      "chia seeds"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -1999,6 +3071,13 @@
      "flaxseed",
      "linseed"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -2011,6 +3090,13 @@
      "sesame",
      "sesame seeds"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -2023,6 +3109,13 @@
     "en": [
      "peanut butter"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -2039,6 +3132,13 @@
      "chicken",
      "chicken breast"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -2053,6 +3153,13 @@
      "turkey",
      "turkey breast"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -2068,6 +3175,13 @@
      "beef mince",
      "ground beef"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 125
    }
   },
   {
@@ -2083,6 +3197,13 @@
      "pork mince",
      "ground pork"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 125
    }
   },
   {
@@ -2099,6 +3220,13 @@
      "steak",
      "rump steak"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -2114,6 +3242,13 @@
      "beef fillet",
      "tenderloin"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -2128,6 +3263,13 @@
      "pork",
      "pork tenderloin"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -2142,6 +3284,13 @@
      "pork",
      "pork chop"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 200
    }
   },
   {
@@ -2154,6 +3303,13 @@
     "en": [
      "ham"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 20
    }
   },
   {
@@ -2165,6 +3321,13 @@
     "en": [
      "salami"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 5
    }
   },
   {
@@ -2179,6 +3342,13 @@
      "frankfurter",
      "hot dog"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Würstchen",
+     "en": "1 sausage"
+    },
+    "grams": 50
    }
   },
   {
@@ -2190,6 +3360,13 @@
     "en": [
      "bacon"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 10
    }
   },
   {
@@ -2204,6 +3381,13 @@
      "turkey breast",
      "cold cuts"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 15
    }
   },
   {
@@ -2216,6 +3400,13 @@
     "en": [
      "salmon"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 125
    }
   },
   {
@@ -2229,6 +3420,13 @@
      "salmon",
      "smoked salmon"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 20
    }
   },
   {
@@ -2240,6 +3438,13 @@
     "en": [
      "tuna"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -2253,6 +3458,13 @@
      "tuna",
      "canned tuna"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Dose",
+     "en": "1 can"
+    },
+    "grams": 140
    }
   },
   {
@@ -2265,6 +3477,13 @@
     "en": [
      "cod"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 125
    }
   },
   {
@@ -2277,6 +3496,13 @@
     "en": [
      "pollock"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 125
    }
   },
   {
@@ -2291,6 +3517,13 @@
      "shrimp",
      "prawns"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -2302,6 +3535,13 @@
     "en": [
      "herring"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 100
    }
   },
   {
@@ -2315,6 +3555,13 @@
      "water",
      "tap water"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 250
    }
   },
   {
@@ -2328,6 +3575,13 @@
      "water",
      "mineral water"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 250
    }
   },
   {
@@ -2342,6 +3596,13 @@
      "water",
      "sparkling water"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 250
    }
   },
   {
@@ -2353,6 +3614,13 @@
     "en": [
      "coffee"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 150
    }
   },
   {
@@ -2366,6 +3634,13 @@
      "tea",
      "black tea"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 200
    }
   },
   {
@@ -2380,6 +3655,13 @@
      "tea",
      "green tea"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 200
    }
   },
   {
@@ -2393,6 +3675,13 @@
      "tea",
      "peppermint tea"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 200
    }
   },
   {
@@ -2406,6 +3695,13 @@
      "juice",
      "apple juice"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -2420,6 +3716,13 @@
      "juice",
      "orange juice"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -2433,6 +3736,13 @@
      "oat milk",
      "oat drink"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -2446,6 +3756,13 @@
      "soy milk",
      "soya drink"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -2459,6 +3776,13 @@
      "almond milk",
      "almond drink"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -2470,6 +3794,13 @@
     "en": [
      "mustard"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -2481,6 +3812,13 @@
     "en": [
      "ketchup"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -2494,6 +3832,13 @@
      "vinegar",
      "cider vinegar"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -2505,6 +3850,13 @@
     "en": [
      "nutritional yeast"
     ]
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 5
    }
   }
  ]
