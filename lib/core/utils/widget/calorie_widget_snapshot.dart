@@ -273,8 +273,18 @@ class CalorieWidgetSnapshot {
   /// its own bundle id and its own group, so a develop install next to the
   /// App Store build can never overwrite or clear that build's widget. It
   /// must agree with `ONT_APP_GROUP_ID` in the Xcode project.
-  static String appGroupIdFor(String bundleId) =>
-      bundleId.endsWith('.develop') ? developAppGroupId : appGroupId;
+  ///
+  /// Every group is `group.` plus the app's bundle id. A build signed with
+  /// a personal team usually appends a suffix to the bundle id (Apple ids
+  /// are unique across teams) and the same suffix to `ONT_APP_GROUP_ID`;
+  /// such a bundle id gets its own group by that rule too, where the
+  /// `.develop` check alone would send it to the App Store group.
+  static String appGroupIdFor(String bundleId) {
+    if (bundleId.startsWith('$_bundleIdPrefix.')) return 'group.$bundleId';
+    return bundleId.endsWith('.develop') ? developAppGroupId : appGroupId;
+  }
+
+  static const _bundleIdPrefix = 'com.opennutritracker.ont.opennutritracker';
 
   static int sanitiseOffsetMinutes(int offsetMinutes) {
     if (offsetMinutes < 0 || offsetMinutes >= 24 * 60) return 0;
