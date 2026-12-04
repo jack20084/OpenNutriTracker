@@ -46,6 +46,13 @@
     "vitaminB6": 0.041,
     "vitaminB12": 0.0,
     "niacin": 0.95
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -89,6 +96,13 @@
     "vitaminB6": 0.1,
     "vitaminB12": 0.0,
     "niacin": 1.56
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -132,6 +146,13 @@
     "vitaminB6": 0.243,
     "vitaminB12": 0.0,
     "niacin": 2.88
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -176,6 +197,13 @@
     "vitaminB6": 0.46,
     "vitaminB12": 0.0,
     "niacin": 5.1
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -219,6 +247,13 @@
     "vitaminB6": 0.175,
     "vitaminB12": 0.0,
     "niacin": 5.13
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -261,6 +296,13 @@
     "vitaminB6": 0.11,
     "vitaminB12": 0.0,
     "niacin": 0.7
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -305,6 +347,13 @@
     "vitaminB6": 0.01,
     "vitaminB12": 0.0,
     "niacin": 0.14
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -350,6 +399,13 @@
     "vitaminB6": 0.005,
     "vitaminB12": 0.0,
     "niacin": 0.03
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -395,6 +451,13 @@
     "vitaminB6": 0.098,
     "vitaminB12": 0.0,
     "niacin": 1.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 50
    }
   },
   {
@@ -437,6 +500,13 @@
     "vitaminB6": 0.048,
     "vitaminB12": 0.0,
     "niacin": 1.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -481,6 +551,13 @@
     "vitaminB6": 0.012,
     "vitaminB12": 0.0,
     "niacin": 0.32
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 180
    }
   },
   {
@@ -524,6 +601,13 @@
     "vitaminB6": 0.275,
     "vitaminB12": 0.0,
     "niacin": 5.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -568,6 +652,13 @@
     "vitaminB6": 0.052,
     "vitaminB12": 0.0,
     "niacin": 1.472
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 180
    }
   },
   {
@@ -614,6 +705,13 @@
     "vitaminB6": 0.1152,
     "vitaminB12": 0.0,
     "niacin": 3.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -660,6 +758,13 @@
     "vitaminB6": 0.04548,
     "vitaminB12": 0.0,
     "niacin": 1.303
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 220
    }
   },
   {
@@ -705,6 +810,13 @@
     "vitaminB6": 0.3,
     "vitaminB12": 0.0,
     "niacin": 7.1
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -749,6 +861,13 @@
     "vitaminB6": 0.1235,
     "vitaminB12": 0.0,
     "niacin": 3.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -789,6 +908,13 @@
     "vitaminB6": 0.033,
     "vitaminB12": 0.0,
     "niacin": 2.92
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -830,6 +956,13 @@
     "vitaminB6": 0.3,
     "vitaminB12": 0.0,
     "niacin": 5.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -870,6 +1003,13 @@
     "vitaminB6": 0.139,
     "vitaminB12": 0.0,
     "niacin": 1.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -911,6 +1051,13 @@
     "vitaminB6": 0.28,
     "vitaminB12": 0.0,
     "niacin": 2.92
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 12
    }
   },
   {
@@ -952,6 +1099,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.092,
     "niacin": 0.96
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 40
    }
   },
   {
@@ -993,6 +1147,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.13,
     "niacin": 1.17
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 45
    }
   },
   {
@@ -1034,6 +1195,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.102,
     "niacin": 2.175
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 50
    }
   },
   {
@@ -1076,6 +1244,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.1,
     "niacin": 1.41
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 25
    }
   },
   {
@@ -1119,6 +1294,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.09,
     "niacin": 1.42
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 55
    }
   },
   {
@@ -1160,6 +1342,13 @@
     "vitaminB6": 1.5,
     "vitaminB12": 0.07,
     "niacin": 40.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Päckchen",
+     "en": "1 sachet"
+    },
+    "grams": 7
    }
   },
   {
@@ -1199,6 +1388,13 @@
     "phosphorus": 473.0,
     "vitaminB6": 0.4,
     "niacin": 11.4
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Würfel",
+     "en": "1 cube"
+    },
+    "grams": 42
    }
   },
   {
@@ -1235,6 +1431,13 @@
     "vitaminA": 0.0,
     "vitaminD": 0.0,
     "vitaminB12": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Päckchen",
+     "en": "1 sachet"
+    },
+    "grams": 15
    }
   },
   {
@@ -1276,6 +1479,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -1318,6 +1528,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.03
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -1358,6 +1575,13 @@
     "vitaminB6": 0.1577,
     "vitaminB12": 0.0,
     "niacin": 0.681
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -1400,6 +1624,13 @@
     "vitaminB6": 0.01111,
     "vitaminB12": 0.0,
     "niacin": 0.27
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -1442,6 +1673,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.312,
     "niacin": 4.838
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -1483,6 +1721,13 @@
     "vitaminB6": 0.34,
     "vitaminB12": 1.2,
     "niacin": 2.01
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -1524,6 +1769,13 @@
     "vitaminA": 3.5,
     "vitaminD": 3.97,
     "niacin": 0.76
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -1566,6 +1818,13 @@
     "vitaminD": 1.99,
     "vitaminB12": 0.7,
     "niacin": 0.38
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -1608,6 +1867,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Prise",
+     "en": "1 pinch"
+    },
+    "grams": 0.5
    }
   },
   {
@@ -1650,6 +1916,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Prise",
+     "en": "1 pinch"
+    },
+    "grams": 0.5
    }
   },
   {
@@ -1693,6 +1966,13 @@
     "vitaminB6": 0.08805,
     "vitaminB12": 2.7,
     "niacin": 0.05
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ei",
+     "en": "1 egg"
+    },
+    "grams": 60
    }
   },
   {
@@ -1739,6 +2019,13 @@
     "vitaminB6": 0.0677,
     "vitaminB12": 2.0,
     "niacin": 0.08
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ei",
+     "en": "1 egg"
+    },
+    "grams": 60
    }
   },
   {
@@ -1783,6 +2070,13 @@
     "vitaminB6": 0.08706,
     "vitaminB12": 2.9,
     "niacin": 0.054
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ei",
+     "en": "1 egg"
+    },
+    "grams": 55
    }
   },
   {
@@ -1824,6 +2118,13 @@
     "vitaminB6": 0.284,
     "vitaminB12": 8.21,
     "niacin": 0.04
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Eigelb",
+     "en": "1 yolk"
+    },
+    "grams": 18
    }
   },
   {
@@ -1865,6 +2166,13 @@
     "vitaminB6": 0.033,
     "vitaminB12": 0.33,
     "niacin": 0.04
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Eiweiß",
+     "en": "1 egg white"
+    },
+    "grams": 35
    }
   },
   {
@@ -1908,6 +2216,13 @@
     "vitaminB6": 0.039,
     "vitaminB12": 0.37,
     "niacin": 0.456
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -1952,6 +2267,13 @@
     "vitaminB6": 0.044,
     "vitaminB12": 0.336,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -1995,6 +2317,13 @@
     "vitaminB6": 0.041,
     "vitaminB12": 0.599,
     "niacin": 0.224
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -2036,6 +2365,13 @@
     "vitaminB6": 0.04,
     "vitaminB12": 0.0,
     "niacin": 0.598
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -2077,6 +2413,13 @@
     "vitaminB6": 0.005,
     "vitaminB12": 0.3,
     "niacin": 0.034
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -2120,6 +2463,13 @@
     "vitaminB6": 0.03,
     "vitaminB12": 0.42,
     "niacin": 0.08
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -2163,6 +2513,13 @@
     "vitaminB6": 0.04,
     "vitaminB12": 0.5,
     "niacin": 0.11
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -2206,6 +2563,13 @@
     "vitaminB6": 0.072,
     "vitaminB12": 0.208,
     "niacin": 0.428
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 150
    }
   },
   {
@@ -2250,6 +2614,13 @@
     "vitaminB6": 0.044,
     "vitaminB12": 0.4,
     "niacin": 0.086
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 150
    }
   },
   {
@@ -2292,6 +2663,13 @@
     "vitaminB6": 0.054,
     "vitaminB12": 0.61,
     "niacin": 0.135
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 30
    }
   },
   {
@@ -2334,6 +2712,13 @@
     "vitaminB6": 0.08,
     "vitaminB12": 0.72,
     "niacin": 0.12
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 30
    }
   },
   {
@@ -2372,6 +2757,13 @@
     "vitaminA": 1.5,
     "vitaminD": 0.0,
     "vitaminB6": 0.054
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 150
    }
   },
   {
@@ -2414,6 +2806,13 @@
     "vitaminB6": 0.04,
     "vitaminB12": 0.7,
     "niacin": 0.1
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Becher",
+     "en": "1 pot"
+    },
+    "grams": 200
    }
   },
   {
@@ -2453,6 +2852,13 @@
     "vitaminA": 207.0,
     "vitaminD": 0.56,
     "vitaminB6": 0.1
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 20
    }
   },
   {
@@ -2496,6 +2902,13 @@
     "vitaminB6": 0.066,
     "vitaminB12": 1.78,
     "niacin": 0.059
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 25
    }
   },
   {
@@ -2539,6 +2952,13 @@
     "vitaminB6": 0.064,
     "vitaminB12": 2.225,
     "niacin": 0.06
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 25
    }
   },
   {
@@ -2580,6 +3000,13 @@
     "vitaminB6": 0.03,
     "vitaminB12": 1.3,
     "niacin": 0.06
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Kugel",
+     "en": "1 ball"
+    },
+    "grams": 125
    }
   },
   {
@@ -2623,6 +3050,13 @@
     "vitaminB6": 0.096,
     "vitaminB12": 2.0,
     "niacin": 0.17
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -2664,6 +3098,13 @@
     "vitaminD": 0.0,
     "vitaminB12": 0.44,
     "niacin": 0.25
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Packung",
+     "en": "1 pack"
+    },
+    "grams": 200
    }
   },
   {
@@ -2706,6 +3147,13 @@
     "vitaminB6": 0.17,
     "vitaminB12": 0.59,
     "niacin": 0.8
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Ecke",
+     "en": "1 wedge"
+    },
+    "grams": 30
    }
   },
   {
@@ -2750,6 +3198,13 @@
     "vitaminB6": 0.037,
     "vitaminB12": 1.75,
     "niacin": 0.06
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 40
    }
   },
   {
@@ -2793,6 +3248,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -2836,6 +3298,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.0,
     "vitaminB12": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -2879,6 +3348,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -2914,6 +3390,13 @@
     "vitaminA": 0.0,
     "vitaminD": 0.0,
     "vitaminB12": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -2952,6 +3435,13 @@
     "vitaminC": 0.0,
     "vitaminD": 4.6,
     "vitaminB6": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -2994,6 +3484,13 @@
     "vitaminB6": 0.09,
     "vitaminB12": 0.3,
     "niacin": 0.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -3037,6 +3534,13 @@
     "vitaminB6": 0.068,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 80
    }
   },
   {
@@ -3081,6 +3585,13 @@
     "vitaminB6": 0.068,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Dose",
+     "en": "1 can"
+    },
+    "grams": 400
    }
   },
   {
@@ -3123,6 +3634,13 @@
     "vitaminB6": 0.23,
     "vitaminB12": 0.0,
     "niacin": 2.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -3166,6 +3684,13 @@
     "vitaminB6": 0.00823,
     "vitaminB12": 0.0,
     "niacin": 0.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 400
    }
   },
   {
@@ -3211,6 +3736,13 @@
     "vitaminB6": 0.3375,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -3255,6 +3787,13 @@
     "vitaminB6": 0.239,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -3299,6 +3838,13 @@
     "vitaminB6": 0.1084,
     "vitaminB12": 0.0,
     "niacin": 0.4
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -3342,6 +3888,13 @@
     "vitaminB6": 0.0677,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 80
    }
   },
   {
@@ -3386,6 +3939,13 @@
     "vitaminB6": 0.1,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 20
    }
   },
   {
@@ -3427,6 +3987,13 @@
     "vitaminB6": 0.14,
     "vitaminB12": 0.0,
     "niacin": 0.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Zehe",
+     "en": "1 clove"
+    },
+    "grams": 4
    }
   },
   {
@@ -3473,6 +4040,13 @@
     "vitaminB6": 0.1676,
     "vitaminB12": 0.0,
     "niacin": 0.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 80
    }
   },
   {
@@ -3515,6 +4089,13 @@
     "vitaminB6": 0.119,
     "vitaminB12": 0.0,
     "niacin": 0.8
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -3556,6 +4137,13 @@
     "vitaminB6": 0.09483,
     "vitaminB12": 0.0,
     "niacin": 0.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -3598,6 +4186,13 @@
     "vitaminB6": 0.06,
     "vitaminB12": 0.0,
     "niacin": 0.408
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 250
    }
   },
   {
@@ -3640,6 +4235,13 @@
     "vitaminB6": 0.068,
     "vitaminB12": 0.0,
     "niacin": 0.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 300
    }
   },
   {
@@ -3681,6 +4283,13 @@
     "vitaminB6": 0.08128,
     "vitaminB12": 0.0,
     "niacin": 1.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 30
    }
   },
   {
@@ -3724,6 +4333,13 @@
     "vitaminB6": 0.056,
     "vitaminB12": 0.0,
     "niacin": 0.32
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 50
    }
   },
   {
@@ -3767,6 +4383,13 @@
     "vitaminB6": 0.058,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 50
    }
   },
   {
@@ -3810,6 +4433,13 @@
     "vitaminB6": 0.08,
     "vitaminB12": 0.0,
     "niacin": 0.7
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 20
    }
   },
   {
@@ -3851,6 +4481,13 @@
     "vitaminB6": 0.25,
     "vitaminB12": 0.0,
     "niacin": 0.38
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 20
    }
   },
   {
@@ -3895,6 +4532,13 @@
     "vitaminB6": 0.08128,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -3938,6 +4582,13 @@
     "vitaminB6": 0.15,
     "vitaminB12": 0.0,
     "niacin": 0.43
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -3979,6 +4630,13 @@
     "vitaminB6": 0.35,
     "vitaminB12": 0.0,
     "niacin": 0.67
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -4020,6 +4678,13 @@
     "vitaminB6": 0.071,
     "vitaminB12": 0.0,
     "niacin": 1.8
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 250
    }
   },
   {
@@ -4061,6 +4726,13 @@
     "vitaminB6": 0.14,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stange",
+     "en": "1 stalk"
+    },
+    "grams": 200
    }
   },
   {
@@ -4103,6 +4775,13 @@
     "vitaminB6": 0.2,
     "vitaminB12": 0.0,
     "niacin": 0.9
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 500
    }
   },
   {
@@ -4145,6 +4824,13 @@
     "vitaminB6": 0.02,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stange",
+     "en": "1 stalk"
+    },
+    "grams": 40
    }
   },
   {
@@ -4188,6 +4874,13 @@
     "vitaminB6": 0.11,
     "vitaminB12": 0.0,
     "niacin": 1.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 200
    }
   },
   {
@@ -4229,6 +4922,13 @@
     "vitaminB6": 0.054,
     "vitaminB12": 0.0,
     "niacin": 1.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stange",
+     "en": "1 spear"
+    },
+    "grams": 20
    }
   },
   {
@@ -4270,6 +4970,13 @@
     "vitaminB6": 0.06,
     "vitaminB12": 0.0,
     "niacin": 0.25
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -4313,6 +5020,13 @@
     "vitaminB6": 0.03387,
     "vitaminB12": 0.0,
     "niacin": 0.8
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -4354,6 +5068,13 @@
     "vitaminB6": 0.16,
     "vitaminB12": 0.0,
     "niacin": 2.38
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -4397,6 +5118,13 @@
     "vitaminB6": 0.22,
     "vitaminB12": 0.0,
     "niacin": 1.7
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Kolben",
+     "en": "1 cob"
+    },
+    "grams": 150
    }
   },
   {
@@ -4440,6 +5168,13 @@
     "vitaminB6": 0.089,
     "vitaminB12": 0.0,
     "niacin": 1.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -4483,6 +5218,13 @@
     "vitaminD": 0.4,
     "vitaminB6": 0.055,
     "niacin": 2.723
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 20
    }
   },
   {
@@ -4522,6 +5264,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.27,
     "niacin": 1.01
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -4565,6 +5314,13 @@
     "vitaminB6": 0.1644,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -4610,6 +5366,13 @@
     "vitaminB6": 0.0462,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -4655,6 +5418,13 @@
     "vitaminB6": 0.107,
     "vitaminB12": 0.0,
     "niacin": 0.7
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -4697,6 +5467,13 @@
     "vitaminB6": 0.27,
     "vitaminB12": 0.0,
     "niacin": 0.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 250
    }
   },
   {
@@ -4738,6 +5515,13 @@
     "vitaminB6": 0.16,
     "vitaminB12": 0.0,
     "niacin": 0.76
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 10
    }
   },
   {
@@ -4779,6 +5563,13 @@
     "vitaminB6": 0.2,
     "vitaminB12": 0.0,
     "niacin": 1.35
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 4
    }
   },
   {
@@ -4820,6 +5611,13 @@
     "vitaminB6": 0.155,
     "vitaminB12": 0.0,
     "niacin": 0.902
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 10
    }
   },
   {
@@ -4861,6 +5659,13 @@
     "vitaminB6": 0.55,
     "vitaminB12": 0.0,
     "niacin": 2.475
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -4904,6 +5709,13 @@
     "vitaminB6": 0.403,
     "vitaminB12": 0.0,
     "niacin": 1.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -4946,6 +5758,13 @@
     "vitaminB6": 0.11,
     "vitaminB12": 0.0,
     "niacin": 1.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 180
    }
   },
   {
@@ -4987,6 +5806,13 @@
     "vitaminB6": 0.56,
     "vitaminB12": 0.0,
     "niacin": 1.72
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -5029,6 +5855,13 @@
     "vitaminB6": 0.397,
     "vitaminB12": 0.0,
     "niacin": 2.06
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 70
    }
   },
   {
@@ -5070,6 +5903,13 @@
     "vitaminB6": 0.06,
     "vitaminB12": 0.0,
     "niacin": 0.7
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -5108,6 +5948,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.05,
     "niacin": 0.25
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -5151,6 +5998,13 @@
     "vitaminB6": 0.05761,
     "vitaminB12": 0.0,
     "niacin": 0.1
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -5194,6 +6048,13 @@
     "vitaminB6": 0.2551,
     "vitaminB12": 0.0,
     "niacin": 0.7
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 120
    }
   },
   {
@@ -5238,6 +6099,13 @@
     "vitaminB6": 0.04115,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 180
    }
   },
   {
@@ -5281,6 +6149,13 @@
     "vitaminB6": 0.03292,
     "vitaminB12": 0.0,
     "niacin": 0.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 160
    }
   },
   {
@@ -5324,6 +6199,13 @@
     "vitaminB6": 0.02469,
     "vitaminB12": 0.0,
     "niacin": 0.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 100
    }
   },
   {
@@ -5366,6 +6248,13 @@
     "vitaminB6": 0.09,
     "vitaminB12": 0.0,
     "niacin": 0.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 80
    }
   },
   {
@@ -5411,6 +6300,13 @@
     "vitaminB6": 0.00677,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 80
    }
   },
   {
@@ -5454,6 +6350,13 @@
     "vitaminB6": 0.05,
     "vitaminB12": 0.0,
     "niacin": 0.4
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 80
    }
   },
   {
@@ -5498,6 +6401,13 @@
     "vitaminB6": 0.073,
     "vitaminB12": 0.0,
     "niacin": 0.23
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 100
    }
   },
   {
@@ -5539,6 +6449,13 @@
     "vitaminB6": 0.07,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 75
    }
   },
   {
@@ -5581,6 +6498,13 @@
     "vitaminB6": 0.06,
     "vitaminB12": 0.0,
     "niacin": 0.17
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 100
    }
   },
   {
@@ -5623,6 +6547,13 @@
     "vitaminB6": 0.06,
     "vitaminB12": 0.0,
     "niacin": 0.17
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 60
    }
   },
   {
@@ -5664,6 +6595,13 @@
     "vitaminB6": 0.1,
     "vitaminB12": 0.0,
     "niacin": 0.9
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 300
    }
   },
   {
@@ -5705,6 +6643,13 @@
     "vitaminB6": 0.1,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 80
    }
   },
   {
@@ -5747,6 +6692,13 @@
     "vitaminB6": 0.026,
     "vitaminB12": 0.0,
     "niacin": 1.029
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -5789,6 +6741,13 @@
     "vitaminB6": 0.03,
     "vitaminB12": 0.0,
     "niacin": 1.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 140
    }
   },
   {
@@ -5832,6 +6791,13 @@
     "vitaminB6": 0.045,
     "vitaminB12": 0.0,
     "niacin": 0.27
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 100
    }
   },
   {
@@ -5877,6 +6843,13 @@
     "vitaminB6": 0.045,
     "vitaminB12": 0.0,
     "niacin": 0.583
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 35
    }
   },
   {
@@ -5920,6 +6893,13 @@
     "vitaminB6": 0.07,
     "vitaminB12": 0.0,
     "niacin": 0.15
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 300
    }
   },
   {
@@ -5963,6 +6943,13 @@
     "vitaminB6": 0.04741,
     "vitaminB12": 0.0,
     "niacin": 0.405
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 200
    }
   },
   {
@@ -6008,6 +6995,13 @@
     "vitaminB6": 0.023,
     "vitaminB12": 0.0,
     "niacin": 0.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 70
    }
   },
   {
@@ -6049,6 +7043,13 @@
     "vitaminB6": 0.02,
     "vitaminB12": 0.0,
     "niacin": 0.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 300
    }
   },
   {
@@ -6092,6 +7093,13 @@
     "vitaminB6": 0.2,
     "vitaminB12": 0.0,
     "niacin": 0.7
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -6133,6 +7141,13 @@
     "vitaminB6": 0.21,
     "vitaminB12": 0.0,
     "niacin": 1.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 8
    }
   },
   {
@@ -6176,6 +7191,13 @@
     "vitaminB6": 0.024,
     "vitaminB12": 0.0,
     "niacin": 3.06
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -6215,6 +7237,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.6,
     "niacin": 1.21
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -6254,6 +7283,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.66,
     "niacin": 1.42
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -6296,6 +7332,13 @@
     "vitaminB6": 0.4,
     "vitaminB12": 0.0,
     "niacin": 14.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -6337,6 +7380,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.53,
     "niacin": 1.84
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Handvoll",
+     "en": "1 handful"
+    },
+    "grams": 25
    }
   },
   {
@@ -6374,6 +7424,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 1.27,
     "niacin": 5.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -6412,6 +7469,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.0922,
     "vitaminB12": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -6453,6 +7517,13 @@
     "vitaminB6": 0.43,
     "vitaminB12": 0.0,
     "niacin": 6.37
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -6492,6 +7563,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.43,
     "niacin": 2.56
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -6532,6 +7610,13 @@
     "vitaminB6": 0.79,
     "vitaminB12": 0.0,
     "niacin": 4.52
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 10
    }
   },
   {
@@ -6574,6 +7659,13 @@
     "vitaminB6": 0.4,
     "vitaminB12": 0.0,
     "niacin": 14.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -6620,6 +7712,13 @@
     "vitaminB6": 0.386,
     "vitaminB12": 0.1,
     "niacin": 17.9
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 150
    }
   },
   {
@@ -6664,6 +7763,13 @@
     "vitaminB6": 0.46,
     "vitaminB12": 0.52,
     "niacin": 7.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -6709,6 +7815,13 @@
     "vitaminB6": 0.201,
     "vitaminB12": 4.3,
     "niacin": 6.223
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 125
    }
   },
   {
@@ -6752,6 +7865,13 @@
     "vitaminD": 0.47,
     "vitaminB6": 0.402,
     "niacin": 5.78
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 125
    }
   },
   {
@@ -6798,6 +7918,13 @@
     "vitaminB6": 0.42,
     "vitaminB12": 1.8,
     "niacin": 5.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -6843,6 +7970,13 @@
     "vitaminB6": 0.5,
     "vitaminB12": 3.89,
     "niacin": 4.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -6885,6 +8019,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.624,
     "niacin": 8.37
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -6927,6 +8068,13 @@
     "vitaminD": 0.15,
     "vitaminB6": 0.473,
     "niacin": 7.38
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Stück",
+     "en": "1 piece"
+    },
+    "grams": 200
    }
   },
   {
@@ -6969,6 +8117,13 @@
     "vitaminB6": 0.2955,
     "vitaminB12": 0.59,
     "niacin": 4.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 20
    }
   },
   {
@@ -7010,6 +8165,13 @@
     "vitaminB6": 0.51,
     "vitaminB12": 0.6877,
     "niacin": 7.33
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 5
    }
   },
   {
@@ -7053,6 +8215,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.25,
     "niacin": 2.765
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Würstchen",
+     "en": "1 sausage"
+    },
+    "grams": 50
    }
   },
   {
@@ -7094,6 +8263,13 @@
     "vitaminB6": 0.052,
     "vitaminB12": 1.2,
     "niacin": 0.86
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 10
    }
   },
   {
@@ -7137,6 +8313,13 @@
     "vitaminB6": 0.42,
     "vitaminB12": 1.2,
     "niacin": 9.46
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 15
    }
   },
   {
@@ -7177,6 +8360,13 @@
     "vitaminB6": 0.55,
     "vitaminB12": 3.9,
     "niacin": 7.99
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 125
    }
   },
   {
@@ -7219,6 +8409,13 @@
     "vitaminB6": 0.634,
     "vitaminB12": 2.34,
     "niacin": 4.264
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Scheibe",
+     "en": "1 slice"
+    },
+    "grams": 20
    }
   },
   {
@@ -7259,6 +8456,13 @@
     "vitaminB6": 0.46,
     "vitaminB12": 4.25,
     "niacin": 8.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 150
    }
   },
   {
@@ -7300,6 +8504,13 @@
     "vitaminB6": 0.95,
     "vitaminB12": 2.2,
     "niacin": 10.9
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Dose",
+     "en": "1 can"
+    },
+    "grams": 140
    }
   },
   {
@@ -7341,6 +8552,13 @@
     "vitaminB6": 0.2,
     "vitaminB12": 1.155,
     "niacin": 2.3
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 125
    }
   },
   {
@@ -7382,6 +8600,13 @@
     "vitaminB6": 0.04,
     "vitaminB12": 1.8,
     "niacin": 2.6
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 125
    }
   },
   {
@@ -7425,6 +8650,13 @@
     "vitaminB6": 0.13,
     "vitaminB12": 1.71,
     "niacin": 2.43
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Portion",
+     "en": "1 serving"
+    },
+    "grams": 100
    }
   },
   {
@@ -7466,6 +8698,13 @@
     "vitaminB6": 0.45,
     "vitaminB12": 10.0,
     "niacin": 4.05
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Filet",
+     "en": "1 fillet"
+    },
+    "grams": 100
    }
   },
   {
@@ -7509,6 +8748,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 250
    }
   },
   {
@@ -7552,6 +8798,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 250
    }
   },
   {
@@ -7596,6 +8849,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 250
    }
   },
   {
@@ -7637,6 +8897,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.697
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 150
    }
   },
   {
@@ -7675,6 +8942,13 @@
     "phosphorus": 0.8,
     "vitaminA": 0.0,
     "vitaminD": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 200
    }
   },
   {
@@ -7718,6 +8992,13 @@
     "vitaminD": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.1
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 200
    }
   },
   {
@@ -7761,6 +9042,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Tasse",
+     "en": "1 cup"
+    },
+    "grams": 200
    }
   },
   {
@@ -7802,6 +9090,13 @@
     "vitaminB6": 0.009,
     "vitaminB12": 0.0,
     "niacin": 0.2
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -7845,6 +9140,13 @@
     "vitaminB6": 0.0275,
     "vitaminB12": 0.0,
     "niacin": 0.4
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -7885,6 +9187,13 @@
     "vitaminA": 0.0,
     "vitaminD": 0.0,
     "vitaminB12": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -7925,6 +9234,13 @@
     "vitaminA": 0.06,
     "vitaminD": 0.0,
     "niacin": 0.135
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -7966,6 +9282,13 @@
     "vitaminD": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.115
+   },
+   "portion": {
+    "labels": {
+     "de": "1 Glas",
+     "en": "1 glass"
+    },
+    "grams": 200
    }
   },
   {
@@ -8004,6 +9327,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.062,
     "niacin": 1.216
+   },
+   "portion": {
+    "labels": {
+     "de": "1 TL",
+     "en": "1 tsp"
+    },
+    "grams": 5
    }
   },
   {
@@ -8042,6 +9372,13 @@
     "vitaminD": 0.0,
     "vitaminB6": 0.329,
     "niacin": 1.308
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -8085,6 +9422,13 @@
     "vitaminB6": 0.0,
     "vitaminB12": 0.0,
     "niacin": 0.0
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 15
    }
   },
   {
@@ -8125,6 +9469,13 @@
     "vitaminB6": 0.88,
     "vitaminB12": 0.34,
     "niacin": 18.5
+   },
+   "portion": {
+    "labels": {
+     "de": "1 EL",
+     "en": "1 tbsp"
+    },
+    "grams": 5
    }
   }
  ]
