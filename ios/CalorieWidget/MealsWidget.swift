@@ -1,8 +1,9 @@
 import SwiftUI
 import WidgetKit
 
-/// Today's four meals with their kcal, each with a "+" that opens Add Meal
-/// for that meal. It reads the same App Group snapshot as the calorie
+/// Today's four meals in one row: each the app's meal icon inside a ring
+/// that fills towards the meal's share of the goal, with a "+" badge and
+/// its kcal. Tapping a meal opens Add Meal for that meal. It reads the same App Group snapshot as the calorie
 /// widget (`CalorieWidgetSnapshot` in Dart, which adds a `meals` object)
 /// and the same language labels.
 ///
@@ -101,12 +102,14 @@ private struct MealsLabels {
 private enum MealKind: String, CaseIterable {
     case breakfast, lunch, dinner, snack
 
-    var symbol: String {
+    /// The app's own meal icons (`IntakeTypeEntity.getIconData`), drawn
+    /// from its icon fonts into `WidgetAssets.xcassets` as template PDFs.
+    var imageName: String {
         switch self {
-        case .breakfast: return "sunrise"
-        case .lunch: return "sun.max"
-        case .dinner: return "moon.stars"
-        case .snack: return "takeoutbag.and.cup.and.straw"
+        case .breakfast: return "MealBreakfast"
+        case .lunch: return "MealLunch"
+        case .dinner: return "MealDinner"
+        case .snack: return "MealSnack"
         }
     }
 
@@ -247,30 +250,18 @@ private struct MealsProvider: TimelineProvider {
 
 private struct MealsWidgetView: View {
     var entry: MealsEntry
-    @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        VStack(alignment: .leading, spacing: family == .systemLarge ? 10 : 6) {
+        VStack(alignment: .leading, spacing: 10) {
             header
-            if family == .systemLarge {
-                VStack(spacing: 8) {
-                    ForEach(entry.rows) { row in
-                        LargeMealRow(row: row, labels: entry.labels)
-                    }
-                }
-                Spacer(minLength: 0)
-            } else {
-                LazyVGrid(
-                    columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)],
-                    spacing: 8
-                ) {
-                    ForEach(entry.rows) { row in
-                        MealTile(row: row, labels: entry.labels)
-                    }
+            HStack(alignment: .top, spacing: 0) {
+                ForEach(entry.rows) { row in
+                    MealRing(row: row, labels: entry.labels)
+                        .frame(maxWidth: .infinity)
                 }
             }
+            .frame(maxHeight: .infinity)
         }
-        .padding(family == .systemLarge ? 4 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .mealsWidgetBackground()
     }
@@ -297,100 +288,59 @@ private struct MealsWidgetView: View {
     }
 }
 
-/// The "+" button: a link into Add Meal for that meal.
-private struct AddButton: View {
-    var row: MealRow
-    var labels: MealsLabels
-    var size: CGFloat
-
-    var body: some View {
-        Link(destination: row.kind.addURL) {
-            Image(systemName: "plus")
-                .font(.system(size: size * 0.5, weight: .bold))
-                .foregroundColor(.white)
-                .frame(width: size, height: size)
-                .background(Circle().fill(Color.accentColor))
-        }
-        .accessibilityLabel(Text("\(labels.add): \(row.name)"))
-    }
-}
-
-private struct MealTile: View {
+/// One meal: its icon inside a ring that fills towards the meal's share of
+/// the goal, a "+" badge, and the kcal underneath. The whole item is the
+/// link into Add Meal for that meal, so the tap target is the full column.
+private struct MealRing: View {
     var row: MealRow
     var labels: MealsLabels
 
-    var body: some View {
-        HStack(spacing: 6) {
-            VStack(alignment: .leading, spacing: 1) {
-                Text(row.name)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                Text("\(row.kcal) \(labels.unit)")
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-            }
-            .accessibilityElement(children: .combine)
-            Spacer(minLength: 0)
-            AddButton(row: row, labels: labels, size: 26)
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
-        .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.secondary.opacity(0.12))
-        )
-    }
-}
-
-private struct LargeMealRow: View {
-    var row: MealRow
-    var labels: MealsLabels
+    private let size: CGFloat = 54
+    private let lineWidth: CGFloat = 5
 
     private var progress: Double {
-        guard row.target > 0 else { return 0 }
+        guard row.target > 0 else { return row.kcal > 0 ? 1 : 0 }
         return min(max(Double(row.kcal) / Double(row.target), 0), 1)
     }
 
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: row.kind.symbol)
-                .font(.body)
-                .foregroundColor(.accentColor)
-                .frame(width: 24)
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(row.name)
-                        .font(.subheadline.weight(.semibold))
-                        .lineLimit(1)
-                    Spacer(minLength: 4)
-                    Text(row.target > 0
-                        ? "\(row.kcal) / \(row.target) \(labels.unit)"
-                        : "\(row.kcal) \(labels.unit)")
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+        Link(destination: row.kind.addURL) {
+            VStack(spacing: 4) {
+                ZStack {
+                    Circle()
+                        .stroke(Color.secondary.opacity(0.22), lineWidth: lineWidth)
+                    Circle()
+                        .trim(from: 0, to: progress)
+                        .stroke(
+                            Color.accentColor,
+                            style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
+                        )
+                        .rotationEffect(.degrees(-90))
+                    Image(row.kind.imageName)
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: size * 0.46, height: size * 0.46)
+                        .foregroundColor(.primary)
                 }
-                GeometryReader { proxy in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color.secondary.opacity(0.2))
-                        Capsule()
-                            .fill(Color.accentColor)
-                            .frame(width: proxy.size.width * progress)
-                    }
+                .frame(width: size, height: size)
+                .overlay(alignment: .bottomTrailing) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 10, weight: .heavy))
+                        .foregroundColor(.white)
+                        .frame(width: 19, height: 19)
+                        .background(Circle().fill(Color.accentColor))
+                        .offset(x: 3, y: 3)
                 }
-                .frame(height: 5)
+                Text("\(row.kcal)")
+                    .font(.caption.weight(.semibold).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
-            .accessibilityElement(children: .combine)
-            AddButton(row: row, labels: labels, size: 30)
         }
-        .padding(10)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.secondary.opacity(0.12))
-        )
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(row.name), \(row.kcal) \(labels.unit)"))
+        .accessibilityHint(Text(labels.add))
     }
 }
 
@@ -414,6 +364,6 @@ struct MealsWidget: Widget {
         }
         .configurationDisplayName(MealsLabels.load().title)
         .description(MealsLabels.load().description)
-        .supportedFamilies([.systemMedium, .systemLarge])
+        .supportedFamilies([.systemMedium])
     }
 }
