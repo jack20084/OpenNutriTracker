@@ -5,6 +5,8 @@ import 'package:opennutritracker/core/styles/app_palette.dart';
 import 'package:opennutritracker/core/styles/dimens.dart';
 import 'package:opennutritracker/core/utils/calc/unit_calc.dart';
 import 'package:opennutritracker/core/utils/energy_unit_provider.dart';
+import 'package:opennutritracker/features/home/presentation/widgets/mascot/home_mascot_setting.dart';
+import 'package:opennutritracker/features/home/presentation/widgets/mascot/penguin_mascot.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/kcal_goal_info_screen.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:opennutritracker/generated/l10n.dart';
@@ -22,6 +24,12 @@ class DashboardWidget extends StatefulWidget {
   final double totalFatsGoal;
   final double totalProteinsGoal;
 
+  /// Which main meals are logged today. Only the penguin reads these.
+  final bool hasBreakfast;
+  final bool hasLunch;
+  final bool hasDinner;
+  final bool hasSnack;
+
   const DashboardWidget({
     super.key,
     required this.totalKcalSupplied,
@@ -34,6 +42,10 @@ class DashboardWidget extends StatefulWidget {
     required this.totalCarbsGoal,
     required this.totalFatsGoal,
     required this.totalProteinsGoal,
+    this.hasBreakfast = false,
+    this.hasLunch = false,
+    this.hasDinner = false,
+    this.hasSnack = false,
   });
 
   @override
@@ -41,6 +53,12 @@ class DashboardWidget extends StatefulWidget {
 }
 
 class _DashboardWidgetState extends State<DashboardWidget> {
+  @override
+  void initState() {
+    super.initState();
+    HomeMascotSetting.ensureLoaded();
+  }
+
   void _openKcalGoalInfoScreen() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -121,7 +139,21 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                   ],
                 ),
                 const SizedBox(height: Dimens.spacing16),
-                Semantics(
+                // The penguin replaces only the ring; the stats above and
+                // the macro tiles below stay as they are.
+                ValueListenableBuilder<bool>(
+                  valueListenable: HomeMascotSetting.enabled,
+                  builder: (context, showMascot, ring) => showMascot
+                      ? _buildMascot(
+                          context,
+                          displayValue: displayValue,
+                          kcalLabelText: kcalLabelText,
+                          gaugeValue: gaugeValue,
+                          progressColor: progressColor,
+                          palette: palette,
+                        )
+                      : ring!,
+                  child: Semantics(
                   identifier: 'home-kcal-gauge',
                   label: '${displayValue.round()} $kcalLabelText',
                   hint: S.of(context).settingsKcalGoalInfoLabel,
@@ -176,6 +208,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                     ),
                   ),
                 ),
+                ),
               ],
             ),
           ),
@@ -214,6 +247,87 @@ class _DashboardWidgetState extends State<DashboardWidget> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildMascot(
+    BuildContext context, {
+    required double displayValue,
+    required String kcalLabelText,
+    required double gaugeValue,
+    required Color progressColor,
+    required AppPalette palette,
+  }) {
+    final textTheme = Theme.of(context).textTheme;
+    final kcalProgress = widget.totalKcalDaily <= 0
+        ? 0.0
+        : (widget.totalKcalDaily - widget.totalKcalLeft) /
+              widget.totalKcalDaily;
+    return Semantics(
+      identifier: 'home-mascot',
+      label: '${displayValue.round()} $kcalLabelText',
+      hint: S.of(context).settingsKcalGoalInfoLabel,
+      button: true,
+      onTap: _openKcalGoalInfoScreen,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _openKcalGoalInfoScreen,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PenguinMascot(
+              kcalProgress: kcalProgress,
+              hasBreakfast: widget.hasBreakfast,
+              hasLunch: widget.hasLunch,
+              hasDinner: widget.hasDinner,
+              hasSnack: widget.hasSnack,
+            ),
+            const SizedBox(height: Dimens.spacing12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                AnimatedFlipCounter(
+                  duration: const Duration(milliseconds: 800),
+                  curve: AppMotion.emphasized,
+                  value: displayValue.round(),
+                  textStyle: textTheme.headlineMedium?.copyWith(height: 1),
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    kcalLabelText,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: palette.textMuted,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: Dimens.spacing8),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 200),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: gaugeValue.clamp(0.0, 1.0)),
+                  duration: const Duration(milliseconds: 800),
+                  curve: AppMotion.emphasized,
+                  builder: (context, value, _) => LinearProgressIndicator(
+                    value: value,
+                    minHeight: 8,
+                    backgroundColor: palette.surfaceMuted,
+                    valueColor: AlwaysStoppedAnimation(progressColor),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

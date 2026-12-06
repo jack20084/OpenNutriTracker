@@ -272,6 +272,16 @@ class ConfigDataSource {
 
   Future<void> clearHasLeftTip() => _updateAppOnly((c) => c.hasLeftTip = null);
 
+  /// Whether Home shows the animated penguin instead of the calorie ring.
+  ///
+  /// Device-wide and stored on the shared app box alone, like
+  /// [getHasLeftTip]: it is a look-and-feel choice, not profile data.
+  Future<bool> getShowHomeMascot() async =>
+      _appBox.get(_configKey)?.showHomeMascot ?? false;
+
+  Future<void> setShowHomeMascot(bool show) =>
+      _updateAppOnly((c) => c.showHomeMascot = show);
+
   Future<void> _updateAppOnly(void Function(ConfigDBO config) mutate) async {
     final stored = _appBox.get(_configKey);
     final config = stored != null
