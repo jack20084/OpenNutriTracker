@@ -309,10 +309,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
               value: _MoreAction.photoEstimate,
               child: Semantics(
                 identifier: 'add-meal-photo-estimate',
-                child: item(
-                  Icons.add_a_photo_outlined,
-                  s.photoEstimateTitle,
-                ),
+                child: item(Icons.add_a_photo_outlined, s.photoEstimateTitle),
               ),
             ),
           PopupMenuItem(
