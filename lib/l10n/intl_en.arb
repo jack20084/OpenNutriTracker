@@ -1587,5 +1587,62 @@
   "removeIngredientLabel": "Remove ingredient",
   "@removeIngredientLabel": {
     "description": "Tooltip and screen reader label of the delete button on a recipe ingredient row."
+  },
+  "photoEstimateTitle": "Photo + description",
+  "photoEstimateIntro": "For food without a barcode, like a pastry from the bakery: take a photo and add what you know about it. Claude estimates weight and nutrition, and you check the values before anything is saved.",
+  "photoEstimateCameraLabel": "Camera",
+  "photoEstimateGalleryLabel": "Gallery",
+  "photoEstimateChangePhotoLabel": "Change photo",
+  "photoEstimateDescriptionLabel": "Description (optional)",
+  "photoEstimateDescriptionHint": "e.g. chocolate croissant from the bakery, rather large",
+  "photoEstimateButton": "Estimate",
+  "photoEstimateRunning": "Estimating. This can take up to a minute.",
+  "photoEstimateWeightLabel": "Weight",
+  "photoEstimateRangeValue": "{estimate} {unit}  ({low}–{high})",
+  "@photoEstimateRangeValue": {
+    "description": "An estimated value with its range, e.g. '85 g  (70–100)'.",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEstimateConfidenceLow": "Confidence: low",
+  "photoEstimateConfidenceMedium": "Confidence: medium",
+  "photoEstimateConfidenceHigh": "Confidence: high",
+  "photoEstimateReviewButton": "Review and save",
+  "photoEstimateNoFood": "No food recognised. Try another photo or add a description.",
+  "photoEstimateErrorNotConfigured": "The photo estimate is not set up in this build (ESTIMATE_SUPABASE_URL and ESTIMATE_SUPABASE_KEY in .env).",
+  "photoEstimateErrorNetwork": "No answer. Check your connection and try again.",
+  "photoEstimateErrorUnauthorized": "Your Supabase project rejected the app's key. Check the key in .env and that JWT verification is off for the function.",
+  "photoEstimateErrorAnthropicKey": "The Anthropic key in your Supabase project is missing or invalid.",
+  "photoEstimateErrorBilling": "Your Anthropic account has no credit left.",
+  "photoEstimateErrorFailed": "The estimate failed. Please try again.",
+  "photoEstimateEditNote": "Estimated from the photo: about {kcal} kcal ({kcalLow}–{kcalHigh}) for {grams} g. Check the values, then save. The food is kept under your own foods for next time.",
+  "@photoEstimateEditNote": {
+    "description": "Note above the custom-meal form when it was prefilled from a photo estimate.",
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "kcalLow": {
+        "type": "String"
+      },
+      "kcalHigh": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
   }
 }

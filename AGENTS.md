@@ -265,6 +265,8 @@ lib/
     add_activity/ # Log physical activity, including custom kcal templates
     activity_detail/ # View logged activity
     fasting/      # Intermittent-fasting timer with content-warning gate
+    photo_estimate/ # Photo + description: estimate via the user's own Supabase
+                  # Edge Function (supabase/functions/), see docs/foto-schaetzung-einrichten.md
     recipes/      # Reusable recipes with photo, brand, ingredient picker; the
                   # add screen's Cook opens its builder in save-and-log mode
     settings/     # App settings, data export/import, day-start, theme picker

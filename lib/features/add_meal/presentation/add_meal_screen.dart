@@ -34,6 +34,8 @@ import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart'
 import 'package:opennutritracker/features/meal_detail/meal_detail_screen.dart';
 import 'package:opennutritracker/features/meal_detail/presentation/bloc/meal_detail_bloc.dart';
 import 'package:opennutritracker/features/meal_detail/util/hydrate_off_meal.dart';
+import 'package:opennutritracker/features/photo_estimate/data/food_estimate_api.dart';
+import 'package:opennutritracker/features/photo_estimate/presentation/photo_estimate_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
 import 'package:opennutritracker/features/scanner/scanner_screen.dart';
 import 'package:opennutritracker/features/scanner/util/barcode_check_digit.dart';
@@ -79,6 +81,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
   /// What every entry method on this screen adds to, and the one button at
   /// the bottom logs. Handed to the screens this one opens.
   final _logTray = LogTray();
+  final _photoEstimateApi = FoodEstimateApi();
   bool _logging = false;
 
   /// Codes whose tile is still fetching the full record.
@@ -294,10 +297,24 @@ class _AddMealScreenState extends State<AddMealScreen> {
       child: PopupMenuButton<_MoreAction>(
         tooltip: s.customMealsRowMoreTooltip,
         onSelected: (action) => switch (action) {
+          _MoreAction.photoEstimate => _openPhotoEstimate(),
           _MoreAction.quickAdd => _onQuickAddPressed(),
           _MoreAction.describe => _openBulkAdd(),
         },
         itemBuilder: (context) => [
+          // Foods without a barcode, estimated through the user's own
+          // Supabase function. Only offered when the build is set up for it.
+          if (_photoEstimateApi.isConfigured)
+            PopupMenuItem(
+              value: _MoreAction.photoEstimate,
+              child: Semantics(
+                identifier: 'add-meal-photo-estimate',
+                child: item(
+                  Icons.add_a_photo_outlined,
+                  s.photoEstimateTitle,
+                ),
+              ),
+            ),
           PopupMenuItem(
             value: _MoreAction.quickAdd,
             child: Semantics(
@@ -813,6 +830,22 @@ class _AddMealScreenState extends State<AddMealScreen> {
     _openMealDetail(recipe.toMealEntity(), _usesImperialUnits);
   }
 
+  void _openPhotoEstimate() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PhotoEstimateScreen(
+          args: PhotoEstimateScreenArguments(
+            day: _day,
+            intakeType: _mealType.getIntakeType(),
+            usesImperialUnits: _usesImperialUnits,
+            logTray: _logTray,
+          ),
+          api: _photoEstimateApi,
+        ),
+      ),
+    );
+  }
+
   void _onQuickAddPressed() {
     showModalBottomSheet<void>(
       context: context,
@@ -872,4 +905,4 @@ class AddMealScreenArguments {
   AddMealScreenArguments(this.mealType, this.day);
 }
 
-enum _MoreAction { quickAdd, describe }
+enum _MoreAction { photoEstimate, quickAdd, describe }
