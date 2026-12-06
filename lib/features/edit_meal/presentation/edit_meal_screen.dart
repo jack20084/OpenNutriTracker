@@ -58,6 +58,10 @@ class _EditMealScreenState extends State<EditMealScreen> {
   CustomMealFormMode _formMode = CustomMealFormMode.simple;
   bool _formModeHydrated = false;
 
+  /// Shown above the form when the meal was prefilled, e.g. from a photo
+  /// estimate.
+  String? _prefillNote;
+
   final _nameTextController = TextEditingController();
   final _brandsTextController = TextEditingController();
   final _barcodeTextController = TextEditingController();
@@ -134,6 +138,14 @@ class _EditMealScreenState extends State<EditMealScreen> {
     _usesImperialUnits = args.usesImperialUnits;
     _editOnly = args.editOnly;
     _logTray = args.logTray;
+    _prefillNote = args.prefillNote;
+    // A prefilled meal carries per-100 g values and a portion weight, which
+    // only the Advanced form shows as they are. It is not persisted as the
+    // user's preferred mode.
+    if (args.initialFormMode != null) {
+      _formMode = args.initialFormMode!;
+      _formModeHydrated = true;
+    }
 
     _nameTextController.text = _mealEntity.name ?? "";
     _brandsTextController.text = _mealEntity.brands ?? "";
@@ -350,6 +362,22 @@ class _EditMealScreenState extends State<EditMealScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        if (_prefillNote != null) ...[
+          AppCard(
+            child: Padding(
+              padding: const EdgeInsets.all(Dimens.spacing12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.auto_awesome_rounded),
+                  const SizedBox(width: Dimens.spacing12),
+                  Expanded(child: Text(_prefillNote!)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
         // Custom meals get the same picker tile recipes use — a single
         // tappable circle with an overlay camera icon, "Add a photo"
         // text beneath, and a bottom-sheet for the action choice.
@@ -1100,6 +1128,12 @@ class EditMealScreenArguments {
   /// new food opens in so that it adds there instead of logging.
   final LogTray? logTray;
 
+  /// Opens the form in this mode instead of the user's saved one.
+  final CustomMealFormMode? initialFormMode;
+
+  /// A note shown above the form, e.g. where prefilled values came from.
+  final String? prefillNote;
+
   EditMealScreenArguments(
     this.day,
     this.mealEntity,
@@ -1107,6 +1141,8 @@ class EditMealScreenArguments {
     this.usesImperialUnits, {
     this.editOnly = false,
     this.logTray,
+    this.initialFormMode,
+    this.prefillNote,
   });
 }
 
