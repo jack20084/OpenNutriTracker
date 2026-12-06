@@ -220,6 +220,11 @@ class ConfigDBO extends HiveObject {
   // (`DeleteAllUserDataUsecase`). Null means no tip.
   @HiveField(42)
   bool? hasLeftTip;
+  // Whether the Home dashboard shows the animated penguin instead of the
+  // calorie ring. A look-and-feel choice for this device, read and written
+  // on the shared app box alone like [hasLeftTip]. Null means the ring.
+  @HiveField(43)
+  bool? showHomeMascot;
 
   ConfigDBO(
     this.hasAcceptedDisclaimer,
@@ -262,6 +267,7 @@ class ConfigDBO extends HiveObject {
     this.trackedDaysOffsetMinutes,
     this.localeSyncSeeded,
     this.hasLeftTip,
+    this.showHomeMascot,
   });
 
   factory ConfigDBO.empty() =>

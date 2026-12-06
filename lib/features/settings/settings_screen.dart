@@ -28,6 +28,7 @@ import 'package:opennutritracker/core/utils/url_const.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
+import 'package:opennutritracker/features/home/presentation/widgets/mascot/home_mascot_setting.dart';
 import 'package:opennutritracker/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:opennutritracker/features/trends/presentation/bloc/trends_bloc.dart';
@@ -126,6 +127,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _calendarDayBloc = locator<CalendarDayBloc>();
     _trendsBloc = locator<TrendsBloc>();
     super.initState();
+    unawaited(HomeMascotSetting.ensureLoaded());
     _refreshAiAssistState();
     // SettingsBloc is registered as a singleton so the previous
     // SettingsLoadedState survives across screen visits. The cache
@@ -415,6 +417,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       // DiaryBloc, which keeps it until reloaded.
                       reloadDiaryAndTrends();
                     },
+                  ),
+                  // Swaps the calorie ring on Home for the animated penguin.
+                  // Kept outside SettingsBloc: Home listens to the same
+                  // notifier and switches straight away.
+                  ValueListenableBuilder<bool>(
+                    valueListenable: HomeMascotSetting.enabled,
+                    builder: (context, showMascot, _) => _SettingsSwitchTile(
+                      identifier: 'settings-home-mascot',
+                      palette: palette,
+                      icon: Icons.pets_rounded,
+                      title: S.of(context).settingsShowHomeMascot,
+                      subtitle: S.of(context).settingsShowHomeMascotSubtitle,
+                      value: showMascot,
+                      onChanged: (bool value) =>
+                          unawaited(HomeMascotSetting.set(value)),
+                    ),
                   ),
                   _SettingsSwitchTile(
                     palette: palette,
