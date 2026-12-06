@@ -22,6 +22,16 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class SpFoodDataSource {
   final log = Logger('SpFoodDataSource');
 
+  /// Whether the build carries real backend credentials. A build from an
+  /// untouched `.env.example` has only placeholders, so every request would
+  /// fail and the search would warn that a food source did not respond on
+  /// every query. Without credentials the backend is treated as absent:
+  /// searches answer empty, and Open Food Facts alone fills the results.
+  /// See [SPConst.isBackendConfigured].
+  final bool backendConfigured;
+
+  SpFoodDataSource({this.backendConfigured = true});
+
   /// Rows fetched from Postgres before ranking and truncating down to
   /// [SPConst.maxNumberOfItems]. Postgres has no `ORDER BY` available here
   /// (see [rankAndTruncateFoodsByName]), so a plain `.limit(20)` would hand
@@ -72,6 +82,10 @@ class SpFoodDataSource {
     String searchString, {
     bool forResolution = false,
   }) async {
+    if (!backendConfigured) {
+      log.fine('No Supabase backend configured; skipping search');
+      return const <SpFoodDTO>[];
+    }
     try {
       return await withRetry(() async {
         log.fine('Fetching Supabase food results');
