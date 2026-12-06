@@ -302,5 +302,6 @@ struct CalorieProgressWidget: Widget {
 struct CalorieWidgetBundle: WidgetBundle {
     var body: some Widget {
         CalorieProgressWidget()
+        MealsWidget()
     }
 }

@@ -36,6 +36,16 @@ class CalorieWidgetLabels {
   final String fat;
   final String gram;
 
+  /// The meals widget: its gallery title and subtitle, the four meal
+  /// names and the "+" button's VoiceOver word. Language-only.
+  final String mealsTitle;
+  final String mealsDescription;
+  final String breakfast;
+  final String lunch;
+  final String dinner;
+  final String snack;
+  final String add;
+
   const CalorieWidgetLabels({
     required this.title,
     required this.unit,
@@ -47,6 +57,13 @@ class CalorieWidgetLabels {
     this.carbs = '',
     this.fat = '',
     this.gram = '',
+    this.mealsTitle = '',
+    this.mealsDescription = '',
+    this.breakfast = '',
+    this.lunch = '',
+    this.dinner = '',
+    this.snack = '',
+    this.add = '',
   });
 
   /// The labels for [snapshot] in the language of [s]. The goal and the
@@ -79,6 +96,13 @@ class CalorieWidgetLabels {
       carbs: s.carbsLabel,
       fat: s.fatLabel,
       gram: s.gramUnit,
+      mealsTitle: s.mealsWidgetTitle,
+      mealsDescription: s.mealsWidgetDescription,
+      breakfast: s.breakfastLabel,
+      lunch: s.lunchLabel,
+      dinner: s.dinnerLabel,
+      snack: s.snackLabel,
+      add: s.addLabel,
     );
   }
 
@@ -110,6 +134,13 @@ class CalorieWidgetLabels {
     'carbs': carbs,
     'fat': fat,
     'gram': gram,
+    'mealsTitle': mealsTitle,
+    'mealsDescription': mealsDescription,
+    'breakfast': breakfast,
+    'lunch': lunch,
+    'dinner': dinner,
+    'snack': snack,
+    'add': add,
   };
 
   Map<String, String> figureJson() => {

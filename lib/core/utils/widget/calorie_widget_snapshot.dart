@@ -73,13 +73,70 @@ class CalorieWidgetMacros {
 
   @override
   int get hashCode => Object.hash(
-        proteinIntakeG,
-        proteinGoalG,
-        carbsIntakeG,
-        carbsGoalG,
-        fatsIntakeG,
-        fatsGoalG,
-      );
+    proteinIntakeG,
+    proteinGoalG,
+    carbsIntakeG,
+    carbsGoalG,
+    fatsIntakeG,
+    fatsGoalG,
+  );
+}
+
+/// One meal row of the meals widget: the kcal logged in it today and its
+/// recommended share of the goal (#150). A meal whose share is 0 and that
+/// holds nothing is hidden there, as it is on Home.
+class CalorieWidgetMeal {
+  final int kcal;
+  final int targetKcal;
+
+  const CalorieWidgetMeal({required this.kcal, required this.targetKcal});
+
+  Map<String, Object> toJson() => {'kcal': kcal, 'target': targetKcal};
+
+  @override
+  bool operator ==(Object other) =>
+      other is CalorieWidgetMeal &&
+      other.kcal == kcal &&
+      other.targetKcal == targetKcal;
+
+  @override
+  int get hashCode => Object.hash(kcal, targetKcal);
+}
+
+/// Today's four meals for the iOS meals widget, which shows each with its
+/// kcal and a "+" that opens Add Meal for that meal.
+class CalorieWidgetMeals {
+  final CalorieWidgetMeal breakfast;
+  final CalorieWidgetMeal lunch;
+  final CalorieWidgetMeal dinner;
+  final CalorieWidgetMeal snack;
+
+  const CalorieWidgetMeals({
+    required this.breakfast,
+    required this.lunch,
+    required this.dinner,
+    required this.snack,
+  });
+
+  /// The keys match the meal names the widget's links carry
+  /// (`MealWidgetLink`), so one name means one meal everywhere.
+  Map<String, Object> toJson() => {
+    'breakfast': breakfast.toJson(),
+    'lunch': lunch.toJson(),
+    'dinner': dinner.toJson(),
+    'snack': snack.toJson(),
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is CalorieWidgetMeals &&
+      other.breakfast == breakfast &&
+      other.lunch == lunch &&
+      other.dinner == dinner &&
+      other.snack == snack;
+
+  @override
+  int get hashCode => Object.hash(breakfast, lunch, dinner, snack);
 }
 
 class CalorieWidgetSnapshot {
@@ -95,6 +152,11 @@ class CalorieWidgetSnapshot {
   static const developAppGroupId =
       'group.com.opennutritracker.ont.opennutritracker.develop';
   static const iosWidgetKind = 'CalorieProgressWidget';
+
+  /// The iOS meals widget (`MealsWidget.swift`), reloaded with the calorie
+  /// widget since it reads the same snapshot.
+  static const iosMealsWidgetKind = 'MealsWidget';
+
   /// The Android `AppWidgetProvider`, as its fully qualified source class
   /// name. The plugin's `androidName` would resolve against the running
   /// application id instead, which carries the develop flavour's `.develop`
@@ -119,6 +181,10 @@ class CalorieWidgetSnapshot {
   /// decoded from an older write.
   final CalorieWidgetMacros? macros;
 
+  /// Null when Home had no profile goal, or when the snapshot was decoded
+  /// from an older write.
+  final CalorieWidgetMeals? meals;
+
   const CalorieWidgetSnapshot({
     required this.hasData,
     required this.dayId,
@@ -126,6 +192,7 @@ class CalorieWidgetSnapshot {
     required this.consumedKcal,
     required this.goalKcal,
     this.macros,
+    this.meals,
   });
 
   /// Builds the snapshot Home should publish.
@@ -143,6 +210,7 @@ class CalorieWidgetSnapshot {
     required double goalKcal,
     required int offsetMinutes,
     CalorieWidgetMacros? macros,
+    CalorieWidgetMeals? meals,
     DateTime? logicalDay,
     DateTime? now,
   }) {
@@ -159,6 +227,7 @@ class CalorieWidgetSnapshot {
       consumedKcal: hasData ? consumedKcal.round() : 0,
       goalKcal: hasData ? goal : 0,
       macros: hasData ? macros : null,
+      meals: hasData ? meals : null,
     );
   }
 
@@ -192,6 +261,7 @@ class CalorieWidgetSnapshot {
     // Omitted rather than null, so older readers (the iOS extension
     // today) decode the same snapshot without knowing about it.
     if (macros != null) 'macros': macros!.toJson(),
+    if (meals != null) 'meals': meals!.toJson(),
   };
 
   /// The value stored under [storageKey]: this snapshot with the figure
@@ -203,8 +273,18 @@ class CalorieWidgetSnapshot {
   /// its own bundle id and its own group, so a develop install next to the
   /// App Store build can never overwrite or clear that build's widget. It
   /// must agree with `ONT_APP_GROUP_ID` in the Xcode project.
-  static String appGroupIdFor(String bundleId) =>
-      bundleId.endsWith('.develop') ? developAppGroupId : appGroupId;
+  ///
+  /// Every group is `group.` plus the app's bundle id. A build signed with
+  /// a personal team usually appends a suffix to the bundle id (Apple ids
+  /// are unique across teams) and the same suffix to `ONT_APP_GROUP_ID`;
+  /// such a bundle id gets its own group by that rule too, where the
+  /// `.develop` check alone would send it to the App Store group.
+  static String appGroupIdFor(String bundleId) {
+    if (bundleId.startsWith('$_bundleIdPrefix.')) return 'group.$bundleId';
+    return bundleId.endsWith('.develop') ? developAppGroupId : appGroupId;
+  }
+
+  static const _bundleIdPrefix = 'com.opennutritracker.ont.opennutritracker';
 
   static int sanitiseOffsetMinutes(int offsetMinutes) {
     if (offsetMinutes < 0 || offsetMinutes >= 24 * 60) return 0;

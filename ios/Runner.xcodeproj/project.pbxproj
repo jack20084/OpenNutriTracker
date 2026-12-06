@@ -17,6 +17,8 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		A1B2C3D40000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000001 /* PrivacyInfo.xcprivacy */; };
 		E1A100000000000000000006 /* CalorieWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A100000000000000000002 /* CalorieWidget.swift */; };
+		E1A1000000000000000000F2 /* MealsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A1000000000000000000F1 /* MealsWidget.swift */; };
+		E1A1000000000000000000F4 /* WidgetAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1A1000000000000000000F3 /* WidgetAssets.xcassets */; };
 		E1A100000000000000000007 /* CalorieWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1A100000000000000000005 /* CalorieWidget.appex */; };
 		E1A100000000000000000018 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1A100000000000000000017 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -73,6 +75,8 @@
 		B72BA20E402C8AFC37C0EDA3 /* Pods-Runner.release-develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-develop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-develop.xcconfig"; sourceTree = "<group>"; };
 		C0802CB9D256EA676068AEF8 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		E1A100000000000000000002 /* CalorieWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieWidget.swift; sourceTree = "<group>"; };
+		E1A1000000000000000000F1 /* MealsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealsWidget.swift; sourceTree = "<group>"; };
+		E1A1000000000000000000F3 /* WidgetAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = WidgetAssets.xcassets; sourceTree = "<group>"; };
 		E1A100000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E1A100000000000000000004 /* CalorieWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalorieWidget.entitlements; sourceTree = "<group>"; };
 		E1A100000000000000000005 /* CalorieWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CalorieWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -162,6 +166,8 @@
 			isa = PBXGroup;
 			children = (
 				E1A100000000000000000002 /* CalorieWidget.swift */,
+				E1A1000000000000000000F1 /* MealsWidget.swift */,
+				E1A1000000000000000000F3 /* WidgetAssets.xcassets */,
 				E1A100000000000000000003 /* Info.plist */,
 				E1A100000000000000000004 /* CalorieWidget.entitlements */,
 				E1A100000000000000000016 /* CalorieWidget.xcconfig */,
@@ -250,6 +256,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E1A100000000000000000006 /* CalorieWidget.swift in Sources */,
+				E1A1000000000000000000F2 /* MealsWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -316,6 +323,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E1A100000000000000000018 /* PrivacyInfo.xcprivacy in Resources */,
+				E1A1000000000000000000F4 /* WidgetAssets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

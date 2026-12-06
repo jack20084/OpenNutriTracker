@@ -262,6 +262,17 @@ void main() {
       );
     });
 
+    test('a bundle id with a signing suffix gets the group with it', () {
+      // A personal team appends its own suffix to the bundle id and to
+      // `ONT_APP_GROUP_ID` alike.
+      expect(
+        CalorieWidgetSnapshot.appGroupIdFor(
+          'com.opennutritracker.ont.opennutritracker.develop.abc123',
+        ),
+        'group.com.opennutritracker.ont.opennutritracker.develop.abc123',
+      );
+    });
+
     test('a develop install never touches the production group', () async {
       // `just dev_seed` next to the App Store build: its demo figures and
       // its wipe must stay in the develop group.

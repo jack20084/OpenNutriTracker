@@ -2,6 +2,16 @@
 
 A small, read-only Home Screen widget shows today's calories eaten, the daily goal, and a progress ring. It reads an App Group snapshot written when Home finishes loading. It does not open the encrypted Hive database.
 
+## Meals widget
+
+A second widget in the same extension (`MealsWidget.swift`, kind `MealsWidget`, medium size) shows today's breakfast, lunch, dinner and snacks in one row. Each meal is the app's own meal icon inside a ring that fills towards the meal's share of the goal, with a small "+" badge and its kcal underneath. A meal whose share is 0 % and that holds nothing is hidden, as on Home.
+
+The icons are the ones `IntakeTypeEntity.getIconData` uses (Material `bakery_dining`, `lunch_dining`, `dinner_dining` outlined and `CustomIcons.food_apple_outline`). A widget cannot draw Flutter's icon fonts, so they are stored as template PDFs in `ios/CalorieWidget/WidgetAssets.xcassets`, each glyph drawn from its font with Core Text and centred on a 24 pt box.
+
+Tapping a meal opens Add Meal for it. Each meal is a `Link` to `opennutritracker://add-meal?meal=<breakfast|lunch|dinner|snack>&homeWidget`, which opens Add Meal for that meal and today (`MealWidgetLink` in Dart, `MainScreen` pushes the route). The `homeWidget` query item is what the home_widget plugin looks for before it passes a URL to Dart. Because the app uses scenes, iOS delivers the URL to the scene, so `SceneDelegate` subclasses `FlutterSceneDelegate` to pass it on to the plugin. The `opennutritracker` scheme is registered in the Runner's `Info.plist`.
+
+The widget reads the same snapshot: Home adds a `meals` object (`CalorieWidgetMeals`) with each meal's kcal and target, and the language labels carry the meal names, the title and the "+" button's VoiceOver word. After the day boundary the rows show 0 kcal until the app writes the new day; the "+" buttons keep working.
+
 Android stores the same snapshot and has no widget UI yet. That work is tracked separately.
 
 ## App Group

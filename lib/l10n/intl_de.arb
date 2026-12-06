@@ -520,6 +520,8 @@
   "mealSizeLabel": "Packungsgröße",
   "mealSizeLabelImperial": "Packungsgröße (oz/fl oz)",
   "mealUnitLabel": "Mahlzeiteinheit",
+  "mealsWidgetDescription": "Die Mahlzeiten von heute mit ihren Kalorien. Mit + fügst du direkt etwas hinzu.",
+  "mealsWidgetTitle": "Mahlzeiten heute",
   "micronutrientsLabel": "Mikronährstoffe",
   "milliliterUnit": "ml",
   "missingProductInfo": "Produkt fehlen die erforderlichen Angaben zu Kalorien oder Makronährstoffen",
