@@ -87,6 +87,19 @@ class _AddMealScreenState extends State<AddMealScreen> {
   /// Codes whose tile is still fetching the full record.
   final _quickAdding = <String>{};
 
+  /// Full records behind thin Open Food Facts search hits, by code. A
+  /// search hit carries no serving (Search-a-licious does not index it), so
+  /// without these a tile could only offer 100 g. Fetched for the tiles
+  /// that are built, a few at a time, so the tile reads "1 serving" and a
+  /// tap adds that.
+  final _detailedByCode = <String, MealEntity>{};
+
+  /// Codes asked for already, fetched or failed, so none is asked twice.
+  final _detailRequested = <String>{};
+  final _detailQueue = <MealEntity>[];
+  int _detailInFlight = 0;
+  static const _maxDetailFetches = 4;
+
   final _searchBarKey = GlobalKey();
 
   /// What the empty field shows. Opens on Recent (fast re-logging).
@@ -537,7 +550,9 @@ class _AddMealScreenState extends State<AddMealScreen> {
 
   /// A food as a tile, wired to this screen's list: a tap adds the default
   /// amount, a long press opens the food to pick another.
-  Widget _tile(MealEntity meal, bool usesImperialUnits) {
+  Widget _tile(MealEntity hit, bool usesImperialUnits) {
+    final meal = _detailedByCode[hit.code] ?? hit;
+    _prefetchDetail(meal);
     final item = defaultLogTrayItem(
       context,
       meal,
@@ -553,6 +568,48 @@ class _AddMealScreenState extends State<AddMealScreen> {
       onTap: () => _onQuickAddToTray(meal, usesImperialUnits),
       onLongPress: () => _openMealDetail(meal, usesImperialUnits),
     );
+  }
+
+  /// Queues the full record of a thin Open Food Facts hit, so its tile can
+  /// offer the product's own serving instead of 100 g.
+  void _prefetchDetail(MealEntity meal) {
+    final code = meal.code;
+    if (meal.source != MealSourceEntity.off ||
+        meal.detailed ||
+        code == null ||
+        code.isEmpty ||
+        !_detailRequested.add(code)) {
+      return;
+    }
+    _detailQueue.add(meal);
+    _pumpDetailQueue();
+  }
+
+  void _pumpDetailQueue() {
+    while (_detailInFlight < _maxDetailFetches && _detailQueue.isNotEmpty) {
+      final meal = _detailQueue.removeAt(0);
+      _detailInFlight++;
+      _fetchDetail(meal);
+    }
+  }
+
+  Future<void> _fetchDetail(MealEntity meal) async {
+    try {
+      final full = await fetchDetailedOffMeal(
+        meal,
+        locator<RemoteSearchCacheDataSource>(),
+        locator<ProductsRepository>(),
+      );
+      if (full != null && mounted) {
+        setState(() => _detailedByCode[meal.code!] = full);
+      }
+    } catch (e, stackTrace) {
+      // The tile keeps the thin hit; a tap tries once more.
+      _log.fine('Tile prefetch failed', e, stackTrace);
+    } finally {
+      _detailInFlight--;
+      if (mounted) _pumpDetailQueue();
+    }
   }
 
   bool get _defaultToRawFoodUnits {

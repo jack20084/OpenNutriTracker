@@ -265,6 +265,21 @@ void main() {
       expect(first('milk', 'en'), 'Whole milk, fresh, 3.5 % fat, pasteurised');
     });
 
+    test('every entry has a portion, so adding one opens in portions', () {
+      for (final f in bundled) {
+        final portion = f.portion;
+        expect(portion, isNotNull, reason: f.blsCode);
+        expect(portion!.grams, greaterThan(0), reason: f.blsCode);
+        expect(portion.labels['de'], isNotNull, reason: f.blsCode);
+        expect(portion.labels['en'], isNotNull, reason: f.blsCode);
+        final meal = f.toMealEntity('de');
+        expect(meal.scalableServingQuantity, portion.grams, reason: f.blsCode);
+        expect(meal.portions, hasLength(1), reason: f.blsCode);
+      }
+      final egg = bundled.firstWhere((f) => f.blsCode == 'E111100');
+      expect(egg.toMealEntity('de').servingSize, '1 Ei (60 g)');
+    });
+
     test('drinks from BLS groups N and P are in millilitres', () {
       final water = bundled.firstWhere((f) => f.blsCode == 'N110000');
       expect(water.unit, 'ml');
