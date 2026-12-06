@@ -288,6 +288,14 @@ dropped, at most 25 ingredients are kept, and a reply whose every item was unusa
 than reading as "no food". Each ingredient is matched to a food with the bundled basic foods
 first, then the usual resolver; a food without an energy value is never taken.
 
+The prompt carries the basic foods' names in the app language, and the model is asked to use one
+exactly when an ingredient is one of them, so most ingredients land on the BLS entry offline.
+From the resolver, only a food whose name scores at least 0.6 against the ingredient is taken
+(stricter than the review screen's 0.45, because a recipe hides a wrong row among many): a hit
+that merely shares a word, "Heringe in Tomatensauce" on "Tomatensauce", is no match. Open Food
+Facts text-search hits carry no nutrition, so for up to three well-matching ones the full record
+is fetched before giving up on them. An ingredient nothing matches stays unmatched and is named.
+
 All three clients send the dish tool through the same seam (`MealItemsApi.requestToolInput`), so
 every provider, guard and pin above applies unchanged; only the tool and the prompt differ.
 
@@ -303,7 +311,9 @@ Everything after that is the dish path above: ingredients are matched with the b
 every added amount is marked *Estimated* until edited, the note above the list says the amounts
 were suggested from the description and names what nothing matched, and nothing is saved until
 the user saves the recipe. A food already in the recipe is not added twice, so asking again after
-editing the text only adds what is new.
+editing the text only adds what is new. Anything made in the kitchen is broken into what it is made of
+(a pizza dough into flour, yeast and oil; a tomato sauce into canned tomatoes, onion and oil),
+unless the description says it was bought ready-made.
 
 The bounds are those of a pot rather than a plate: up to 5000 g per ingredient and 15000 g in
 all ([`dish_description_interpreter.dart`](../lib/features/add_meal/domain/dish_description_interpreter.dart)),

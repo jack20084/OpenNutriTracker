@@ -2,6 +2,7 @@ import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dar
 import 'package:opennutritracker/features/add_meal/domain/photo_dish.dart';
 import 'package:opennutritracker/features/add_meal/domain/usecase/resolve_parsed_meals_usecase.dart';
 import 'package:opennutritracker/features/add_meal/util/meal_text_parser.dart';
+import 'package:opennutritracker/features/add_meal/util/resolver_relevance.dart';
 
 /// One ingredient from the photo and the food it was matched to.
 class PhotoDishMatch {
@@ -45,9 +46,25 @@ class PhotoDishDraft {
 /// resolver the typed and counted-photo paths use.
 ///
 /// Only a food with an energy value is taken. Open Food Facts text-search
-/// hits carry no nutriments any more, and one of those as an ingredient
-/// would count as nothing in the recipe.
+/// hits carry no nutriments any more, so a well-matching one has its full
+/// record fetched (at most [maxFullRecordLookups] per ingredient) instead of
+/// being skipped.
+///
+/// And only a food whose name matches the ingredient well enough
+/// ([minMatchScore]): skipping the good hits for lack of nutrition used to
+/// leave "Heringe in Tomatensauce" as the answer to "Tomatensauce". An
+/// ingredient nothing matches well stays unmatched, and the builder names
+/// it so the user adds it.
 class ResolvePhotoDishUseCase {
+  static const maxFullRecordLookups = 3;
+
+  /// Stricter than the review screen's [kResolutionConfidenceFloor], which
+  /// flags a guess the user then sees in a row of its own. Here a match
+  /// goes into a recipe among many, so a food that only shares a word
+  /// ("Heringe in Tomatensauce" on "Tomatensauce", 0.5) is no match; a
+  /// name with one extra word ("Bio Mozzarella", 0.67) still is.
+  static const minMatchScore = 0.6;
+
   final ResolveParsedMealsUseCase _resolver;
 
   /// The bundled basic foods matching a query, in the user's language.
@@ -78,12 +95,27 @@ class ResolvePhotoDishUseCase {
         unit: ingredient.grams == null ? null : 'g',
       ),
     ]);
-    final usable = resolved.single.candidates.where(
-      (meal) => meal.nutriments.energyKcal100 != null,
-    );
-    return PhotoDishMatch(
-      ingredient: ingredient,
-      meal: usable.isEmpty ? null : usable.first,
-    );
+    var lookups = 0;
+    for (final meal in resolved.single.candidates) {
+      if (scoreMealForResolution(meal, ingredient.query) < minMatchScore) {
+        continue;
+      }
+      if (_hasEnergy(meal)) {
+        return PhotoDishMatch(ingredient: ingredient, meal: meal);
+      }
+      if (meal.source == MealSourceEntity.off &&
+          !meal.detailed &&
+          lookups < maxFullRecordLookups) {
+        lookups++;
+        final full = await _resolver.fullRecord(meal);
+        if (full != null && _hasEnergy(full)) {
+          return PhotoDishMatch(ingredient: ingredient, meal: full);
+        }
+      }
+    }
+    return PhotoDishMatch(ingredient: ingredient, meal: null);
   }
+
+  static bool _hasEnergy(MealEntity meal) =>
+      meal.nutriments.energyKcal100 != null;
 }

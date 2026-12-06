@@ -189,8 +189,10 @@ Future<void> initLocator() async {
       locator<AiCredentialStorage>(),
       (selection) =>
           ModelMealPhotoInterpreter(mealItemsApiFor(locator(), selection)),
-      dishInterpreterFactory: (selection) =>
-          ModelMealDishPhotoInterpreter(mealItemsApiFor(locator(), selection)),
+      dishInterpreterFactory: (selection) => ModelMealDishPhotoInterpreter(
+        mealItemsApiFor(locator(), selection),
+        basicFoodNames: _basicFoodNames,
+      ),
     ),
   );
   // A singleton because it is the thing that outlives the settings dialog:
@@ -500,6 +502,7 @@ Future<void> initLocator() async {
       locator<AiCredentialStorage>().readSelection,
       (selection) => ModelDishDescriptionInterpreter(
         mealItemsApiFor(locator(), selection),
+        basicFoodNames: _basicFoodNames,
       ),
       locator(),
     ),
@@ -804,4 +807,11 @@ Future<TrackedDayGoals> _currentTrackedDayGoals() async {
     fat: await macroGoals.getFatsGoal(kcal),
     protein: await macroGoals.getProteinsGoal(kcal),
   );
+}
+
+/// The bundled basic foods' names, for a model to name ingredients by.
+Future<List<String>> _basicFoodNames(String? languageCode) async {
+  final catalogue = locator<BasicFoodCatalogue>();
+  await catalogue.load();
+  return catalogue.names(languageCode: languageCode ?? 'en');
 }

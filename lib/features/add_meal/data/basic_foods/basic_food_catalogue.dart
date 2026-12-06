@@ -56,6 +56,13 @@ class BasicFoodCatalogue {
     }
   }
 
+  /// Every entry's name in [languageCode], in the file's order. Empty
+  /// until [load] finished. Given to a model so it names ingredients the
+  /// way this list does, which the search then finds exactly.
+  List<String> names({required String languageCode}) => [
+    for (final food in _foods) ?food.names[languageCode],
+  ];
+
   /// Basic foods matching [query] in [languageCode], best first. Empty
   /// until [load] finished, for an empty query, and for a language the list
   /// carries no names in.

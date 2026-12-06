@@ -40,9 +40,17 @@ class _FakeApi implements MealItemsApi {
 
 class _FakeResolver extends Fake implements ResolveParsedMealsUseCase {
   final Map<String, List<MealEntity>> candidates;
+  final Map<String, MealEntity> fullRecords;
   final asked = <ParsedMealItem>[];
+  final fetched = <String?>[];
 
-  _FakeResolver(this.candidates);
+  _FakeResolver(this.candidates, {this.fullRecords = const {}});
+
+  @override
+  Future<MealEntity?> fullRecord(MealEntity meal) async {
+    fetched.add(meal.code);
+    return fullRecords[meal.code];
+  }
 
   @override
   Future<List<ResolvedMealItem>> resolve(List<ParsedMealItem> items) async {
@@ -59,7 +67,12 @@ class _FakeResolver extends Fake implements ResolveParsedMealsUseCase {
   }
 }
 
-MealEntity _meal(String name, {double? kcal = 100}) => MealEntity(
+MealEntity _meal(
+  String name, {
+  double? kcal = 100,
+  MealSourceEntity source = MealSourceEntity.fdc,
+  bool detailed = false,
+}) => MealEntity(
   code: name,
   name: name,
   url: null,
@@ -79,7 +92,8 @@ MealEntity _meal(String name, {double? kcal = 100}) => MealEntity(
           saturatedFat100: null,
           fiber100: null,
         ),
-  source: MealSourceEntity.fdc,
+  source: source,
+  detailed: detailed,
 );
 
 void main() {
@@ -306,6 +320,70 @@ void main() {
         expect(draft.unmatched, ['Trüffel']);
         expect(resolver.asked.first.quantity, 20);
         expect(resolver.asked.first.unit, 'g');
+      },
+    );
+
+    test(
+      'a food whose name barely matches is not taken: "Tomatensauce" is not '
+      'a herring',
+      () async {
+        final resolver = _FakeResolver({
+          'Tomatensauce': [
+            // Thin text-search hits, no nutrition and no full record.
+            _meal('Tomatensauce', kcal: null, source: MealSourceEntity.off),
+            _meal('Heringe In Tomatensauce', source: MealSourceEntity.off),
+          ],
+        });
+        final useCase = ResolvePhotoDishUseCase(
+          resolver,
+          (query, languageCode) async => const [],
+        );
+
+        final draft = await useCase.resolve(
+          const PhotoDish(
+            name: 'Pizza',
+            kind: PhotoDishKind.dish,
+            ingredients: [PhotoDishIngredient(query: 'Tomatensauce')],
+          ),
+        );
+
+        expect(draft.matched, isEmpty);
+        expect(draft.unmatched, ['Tomatensauce']);
+      },
+    );
+
+    test(
+      'a well-matching text-search hit gets its full record, nutrition and all',
+      () async {
+        final full = _meal(
+          'Pizzateig',
+          kcal: 260,
+          source: MealSourceEntity.off,
+          detailed: true,
+        );
+        final resolver = _FakeResolver(
+          {
+            'Pizzateig': [
+              _meal('Pizzateig', kcal: null, source: MealSourceEntity.off),
+            ],
+          },
+          fullRecords: {'Pizzateig': full},
+        );
+        final useCase = ResolvePhotoDishUseCase(
+          resolver,
+          (query, languageCode) async => const [],
+        );
+
+        final draft = await useCase.resolve(
+          const PhotoDish(
+            name: 'Pizza',
+            kind: PhotoDishKind.dish,
+            ingredients: [PhotoDishIngredient(query: 'Pizzateig', grams: 400)],
+          ),
+        );
+
+        expect(draft.matched.single.meal, same(full));
+        expect(resolver.fetched, ['Pizzateig']);
       },
     );
   });

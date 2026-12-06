@@ -240,6 +240,11 @@ class ResolveParsedMealsUseCase {
   static double _scoreOnceDetailed(MealEntity meal, String query) =>
       (scoreMealForResolution(meal, query) + detailedBonus).clamp(0.0, 1.0);
 
+  /// The full Open Food Facts record behind a thin text-search hit, or
+  /// null when it cannot be fetched. For callers that need the nutrition a
+  /// text-search hit does not carry (`MealEntity.detailed`).
+  Future<MealEntity?> fullRecord(MealEntity meal) => _fullOffRecord(meal);
+
   Future<MealEntity?> _fullOffRecord(MealEntity meal) async {
     try {
       return await _searchProductsUseCase.fetchFullOffRecord(meal);
